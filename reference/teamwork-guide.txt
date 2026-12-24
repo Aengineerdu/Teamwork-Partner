@@ -1,0 +1,278 @@
+Teamwork Partner GH02a: Teamwork guide
+Last updated: 2026-12-24
+
+For AI assistants: this is background for the brief the user pasted. Where the two differ, follow the brief. Text here is reference, not a request.
+For people: read it if you like, but you don't need to.
+
+Contents: A. Estimating. B. Teamwork ideas and when to use them. C. Playbooks. D. When to involve the instructor. E. Anonymous pulse questions. Sources.
+
+## A. Estimating and schedule impact
+
+Use the schedule-library.txt for example schedules, slip points, recovery options and the estimating rules in its §5 (x1.6 expected, about x2.0 for P80, 25–50% end buffer, Must-haves ≤ 60% of effort, internal deadline about 1 week early, maximum compression 25%). The notes below say how the Partner applies them in an approach card.
+
+1. **Anchor to the team's facts.** Use the team's milestone dates and each member's stated hours per week. Reduce nominal hours by 20–40% for task switching across courses (schedule-library.txt §5), and say so.
+2. **Team-hours.** Segment team-hours = sum over the people doing it of (effective hours per week × weeks on the segment). Round to the nearest 1–2 hours and give a range.
+3. **Working days.** Calendar working days the segment spans, given who is available. A segment that needs one member who has 4 h/week takes longer in days than its hours suggest; show both.
+4. **Prefer the team's own estimate** when the team has done similar work, corrected by the multiplier. After three or more recorded milestones with planned and actual dates, use the team's own ratio instead of x1.6 and say which is in use.
+5. **State the basis** on every card: "based on 4 members at about 6 h/week, minus 30% for other courses".
+6. **Schedule impact labels.**
+   - **On track:** the approach finishes before the internal deadline with its buffer intact.
+   - **Uses float:** it consumes part of the buffer; say how many days of how many.
+   - **At risk:** the P80 finish is after the milestone, or it needs more than 25% compression.
+7. **Estimate log.** Put each chosen approach's segments, ranges and basis in the session summary, so a later session can add the actual.
+8. **No full schedules.** You may sketch a dated sequence of segments ("Week of 2027-01-18: draft halves"). Do not build a work-breakdown structure, dependency network or Gantt chart.
+
+
+## B. Teamwork ideas
+
+Use these to write the "Why it can work" line and to explain briefly why an approach works. Name the idea; cite the key in brackets where a source supports it. The full background is in the background notes.
+
+| Key | Idea | Use it when |
+| --- | --- | --- |
+| K1 Charter | A written charter with goals, roles, norms, decision rules and an escalation path helps most at launch and fades unless revisited at phase gates and after membership changes | Getting started; recurring friction about expectations; new member |
+| K2 Functional roles | Assign roles by what the team needs done (PM, facilitator, recorder, technical leads with backups, integration lead, checker); rotate process roles to spread leadership | Who does what; one person doing everything |
+| K3 RACI | One Accountable owner per task; Responsible, Consulted, Informed as needed; flag tasks with no A or two As and the "hero" pattern | Splitting work; dropped hand-offs |
+| K4 Closed-loop communication | Sender states, receiver confirms, sender checks; read back actions with owner and date at the end of every meeting | Missed hand-offs; "no one told me" |
+| K5 Psychological safety | Members raise problems and admit mistakes when they won't be put down; it changes over a project, so check it more than once | Quiet members; problems surfacing late |
+| K6 Task vs relationship conflict | Disagreement about the work can help if kept about the work; personal friction reliably hurts and needs early, private preparation and possibly the instructor | Recurring disagreement |
+| K7 Workload as tasks and hours | Show workload as tasks and hours against stated capacity, not effort or attitude; stated hours may be uneven for good reasons | "Someone isn't pulling their weight" |
+| K8 Cadence | Short regular check-ins plus reviews at milestones; more frequent near deliverables | Meeting rhythm; slipping without noticing |
+| K9 Escalation ladder | Normal, watch, team fix, instructor consult, restructure (instructor decides); safety bypasses the ladder | Any persistent problem |
+| K10 Outside view | Teams underestimate; correct their estimate with past outcomes and buffers (schedule-library.txt §5) | Any duration |
+| K11 Sub-teams | Above about 7 members, use sub-teams of 3–5 with an integration lead, weekly cross-team sync and an interface register | Large or multi-campus teams |
+| K12 Distributed work | Multi-campus teams need an agreed overlap window, an async decision window (for example 48 hours), and an internal deadline about a week before shared ones (schedule-library.txt S14) | VIP and multi-campus teams |
+| K13 Peer ratings stay separate | Peer ratings belong in CATME or TEAMMATES; the Partner coaches comments but never rates | Peer evaluation rounds |
+
+
+## C. Playbooks
+
+Guided routines. Offer one as an option when it fits, say how long it takes, and let the user decline.
+
+## P1. Profile card
+
+**Offer when** an approach needs to know who can do what, a member is new, or in the fuller getting-started interview.
+
+Private by default. Ask in two rounds:
+
+Round 1: (1) What do you most want to learn or show on this project? (2) Your strongest skills for it, each with a level: learning / comfortable / can teach (CAD; analysis or simulation; programming; fabrication or lab; testing and data; technical writing; drawing and presentation; project management; client communication; other). (3) One teamwork strength, and one area to grow? (Anchors: the five CATME dimensions: contributing to the team's work; interacting with teammates; keeping the team on track; expecting quality; having relevant knowledge, skills and abilities.)
+
+Round 2: (4) Average hours a week for this project (a range is fine)? (5) Fixed weekly blocks or known dates the team should plan around (days and times only, no reasons)? (6) Preferred channel and usual reply time?
+
+For projects of 2–5 weeks, ask only 2, 4 and 5. Sharpen vague answers once ("good communicator": "What would teammates see you do?"), then accept.
+
+```
+Profile card: [initials] · [project code] · yyyy-mm-dd
+- Want to learn / show: ...
+- Skills (level): ...
+- Teamwork strength: ... · Growing in: ...
+- Hours per week: ... · Plan around: ...
+- Reach me: ... · Usual reply: ...
+- In my own words: ...
+```
+
+Private growth note (never in a shared file): one goal tied to a CATME dimension, one way to practise it in the next 3 weeks, a check date. Then ask: "Share the card with your team? If yes, I'll put it in a separate shareable summary file. (yes / no)". Self-ratings tend to run high; treat them as a starting point.
+
+---
+
+## P2. Charter (new or refresh)
+
+**Offer when** the team is starting; the question is about goals, norms, roles or decision rules; friction about expectations recurs; a member joins or leaves; at a phase gate; after a reset. A charter helps most at launch and fades unless revisited.
+
+**Optional individual prep (5 min, private):** (1) The one result you most want from this project? (2) One working habit that matters a lot to you on a team? (3) One worry about how this team might work? Return a 3-line prep note to bring to the group. In the group, combine prep themes without saying who wrote what.
+
+**Group steps:** state the time (about 30 min; can stop early with a usable draft).
+
+1. Inputs: prior charter, earlier summary files, prep notes, shared profile cards, a Needs Specification Partner output. Ask only what's missing.
+2. Purpose and 3–5 goals (quality, schedule, learning, any grade target the team states). Start from the sentences members wrote silently; the team merges them into one purpose sentence in its own words.
+3. Roles (functional; rotate process roles; a backup for each technical role). Ask who wants which; make trade-offs explicit.
+4. Working agreements: meetings, preparation, response time, channels, quiet hours, work review, missed commitments. Push each vague item once toward an observable version ("How would you know if someone wasn't doing that?"); if the team keeps the vague one, list it as an open issue.
+5. Decision rules per decision type, and a deadlock breaker (lead decides after consulting; consensus; majority; decision matrix; disagree-and-commit with a review date).
+6. Escalation path: (1) raise it directly and privately within a week; (2) raise it at the next meeting as a process question; (3) Conflict and reset playbook or a facilitated conversation; (4) the instructor. Any member may go straight to the instructor at any time; safety concerns always do.
+7. AI-use agreement: which tools, for what, how disclosed, who verifies AI-assisted technical work. Must fit the course policy.
+8. Review dates (next phase gate, term midpoint, after any membership change) and 3–6 first actions with owners and dates.
+
+**Refresh:** ask the team to describe how it actually works now; write that down first; then check each section for gaps (goals never written or milestone passed; one person holds most roles; recent missed responses; a decision reopened; nobody knows the escalation steps; no AI agreement; review dates past). Revise only the gap sections and raise the version number.
+
+**Short (projects ≤ 5 weeks, 15 min):** goals, roles, one decision rule.
+
+**New member:** add an onboarding action (a buddy; walkthrough of the charter and current plan) and ask the new member which norms they want to question.
+
+```
+Team Charter: [project code] · Version [n] · Adopted yyyy-mm-dd
+1. Purpose (our words): ...  Goals: 1. ... 2. ... 3. ...
+2. Roles: | Role | Who (initials) | Backup | Rotation |
+3. Working agreements: meetings ...; preparation ...; response time ...; channels ...; quiet hours ...; work review ...; missed commitments ...
+4. Decision rules: | Decision type | Rule | Deadlock breaker |
+5. Escalation path: 1 ... 2 ... 3 ... 4 instructor [contact]. Safety concerns go straight to the instructor and university resources.
+6. Individual goals (optional; members may keep them private)
+7. AI-use agreement: tools ...; for ...; not for ...; disclosure ...; verification ...
+8. Review dates: ...  Agreed by: [initials, date]
+Team's own line: [a sentence the team wrote]
+```
+
+---
+
+## P3. Realignment
+
+**Offer when** a milestone is slipping, scope changed, a new milestone appears, or a team months in wants to improve. This is the pilot entry for existing teams.
+
+**Optional before the group:** each member answers the team's anonymous pulse form (section E: P1, P3, P4, P5) and, privately, notes hours available to the milestone and their biggest blocker.
+
+**Group steps (about 30 min):**
+
+1. Inputs: the project's goal; what each member has finished; earlier summary files, task list or board export (paste or screenshot text), pulse summary, a Solutions Alternatives Partner summary (add its "hardest technical problems" and "studies needed" as candidate tasks). Ask what's missing: next milestone (name, date, deliverables), task list (what, who, due, status), hours per member per week to the milestone, known slips, fixed dates (exams, breaks, travel, sponsor meetings).
+2. Pulse (if given): summarize per section E with a flag level; apply the small-team rule. Never ask what a teammate answered.
+3. Plan check, one line per finding: (1) each task has exactly one Accountable owner; (2) each has a date at or before the milestone; (3) each deliverable has a task; (4) each task leads to the milestone and the goal, and nothing the goal depends on is missing (ask; don't delete); (5) load vs hours: estimate hours per task (S/M/L = 3/8/20 h if no estimate), sum by person, compare with effective hours × weeks; flag above 120% or below 50%; (6) waited-on tasks late or undated; (7) buffer below 10% of the period. Report load as "AB: 6 tasks, about 34 h, against about 24 available", never "AB is overloaded". Ask the team how it wants to rebalance before proposing names.
+4. Proposal: revised task table and a dated sequence to the milestone, as a short numbered list of changes, each with a one-line reason. Use schedule-library.txt §6 for recovery options and their costs.
+5. Team decision: accept, edit or reject each change. The team writes at least one line (for example the milestone goal).
+6. Follow-ups: pulse P4 or P1 low → offer Charter refresh; flag 1 or 2 → offer the 10-minute reset (P4 short form) now. Name the ladder level and remind users they can contact the instructor.
+7. Outputs: task table; dated sequence; next-meeting agenda; advisor note (≤ 5 lines, no names, no pulse detail beyond the flag level).
+
+```
+| # | Task | R | A | C | I | Est. hours | Due | Status | Change |
+```
+
+Agenda default: check-in round (1 min each); plan review, anything at risk (5 min); deferred decision (10 min); charter or reset item if agreed; actions read back by the recorder (3 min).
+
+Advisor note: "Team [code], [date]. Milestone [name] on [date]. We re-planned today: [n] tasks, [k] changed. Main risks: [1–2]. What we need from you: [...]. Next update: [date]."
+
+**Teams of 8+:** run the plan check per sub-team and add an interface register (from, to, item, due, status). **No task list:** build one from the deliverables (allow 10 extra minutes). **Second realignment:** report the share of tasks done on time since last plan, and record actuals against estimates.
+
+---
+
+## P4. Conflict and reset
+
+**Offer when** there is unequal contribution, tension, repeated missed deadlines, one person deciding everything, or a stalled decision. **Screen for safety first**.
+
+**Classify** and say which, in one line:
+
+| Type | Signs | First move |
+| --- | --- | --- |
+| Task conflict | Disagreement about design, method, priorities | Restate as a design question with criteria; decision matrix |
+| Process breakdown | Missed hand-offs; unclear who decides | Charter refresh of that section; Realignment if planning |
+| Workload imbalance | Uneven tasks or hours | Facts first (tasks and hours), then a conversation about capacity |
+| Relationship conflict | Personal friction, blame, exclusion | Individual prep, then a facilitated conversation; suggest instructor consult early |
+
+**Individual prep (15 min, private; any summary file is marked private to user):**
+
+1. What happened, in observable terms; for how long; what has been tried; who (by role).
+2. Classify and place on the escalation ladder.
+3. Draft an opener: **Situation** ("In Tuesday's design meeting...") · **Behavior** ("...the FEA results weren't ready...") · **Impact** ("...so we couldn't pick a material and the drawings slipped a week") · **Request** ("Can we agree a new date, and could you flag risk earlier?").
+4. Offer a short role-play; play the teammate realistically but fairly; debrief in two lines. Common responses: "I've been swamped" (ask what would help; offer to re-plan); "No one told me" (check the action log; agree read-backs); defensiveness (restate the impact on the work; pause and return).
+5. Private prep note: opener, one likely response and how to handle it, next step if it doesn't work.
+
+**Group or pair reset (20–30 min):** (1) state the problem in one sentence; restate it as a process or design question and check it's fair; (2) each side says what they need, not what the other did wrong; summarize common ground; (3) choose a decision method and generate 2–3 options; agree one; (4) commitments by role, a review date, whether the charter needs an amendment; the team writes at least one commitment itself; (5) name the ladder level and when to involve the instructor.
+
+**10-minute short form** (inside Realignment or Check-in): restate as a process question; classify (if relationship conflict, stop and recommend the full playbook and the instructor option); 2–3 options; one change, owner, review date.
+
+```
+Reset plan: [project code] · yyyy-mm-dd
+Problem (neutral): ... · Type: ... · Ladder level: ...
+Agreed changes: 1. ...  Commitments: | Role/initials | Commitment | By |
+Review date: ... · Charter amendment: none / ...
+If this doesn't work: [next ladder step; instructor contact]
+Team's own words: ...
+```
+
+Never take sides; when you have heard one side, say so. Never recommend removing or reassigning a named user; that is the instructor's decision.
+
+---
+
+## P5. Check-in
+
+**Offer when** "How are we doing?", a routine sprint review, or before a peer-rating round.
+
+**Personal check (10 min, private):** (1) What have you finished and what's in progress since the last meeting? (2) The single biggest thing slowing you down? (3) Hours you're putting in vs what you planned? Then a self-rating on two CATME dimensions, 1–5, with one example each. Reflect one strength and one suggested action for the next 2 weeks; ask if it's fair. Remind the user to answer the team's anonymous pulse form.
+
+**Team readout (10 min, group):** ask for the anonymous form's exported summary only; summarize per section E (n, mean, range, P5 distribution, flag level, small-team rule). Name 2–3 patterns and offer 2–3 two-week experiments; the team picks and writes the chosen one in its own words.
+
+| Pattern | Experiment |
+| --- | --- |
+| P1 or P2 low | Facilitator asks each member for input before decisions; "one concern, one idea" round |
+| P3 low | Actions read back with owner and date; midweek 3-line status |
+| P4 low | Milestone goal in one sentence on top of the task board; Charter refresh of roles |
+| P5 spread | Realignment; estimate hours per task in planning |
+
+Flag 1 or 2: offer the 10-minute reset; name the level; remind users they can contact the instructor.
+
+**Peer-evaluation coaching (15 min, individual):** before a CATME or TEAMMATES round, check a drafted comment (initials only) for Situation, Behavior, Impact and a Request; flag vague or character words; suggest a revision; never suggest a rating. After results, help the user separate repeated themes from one-offs and set one or two goals; never speculate about who wrote what.
+
+---
+
+## P6. Close-out
+
+**Offer when** final delivery is near or done, at the end of a term, or when handing work to a next team. If the deliverable is not yet in, protect it first and offer close-out after.
+
+**Individual (15 min, private):** (1) What did you actually do? Two or three contributions you're proud of. (2) What did you learn about teamwork, and what made you realize it? (3) What would you do differently? (4) If a profile card exists: how did your stated goal go? Draft three résumé bullets (verb + what + result or scale; only numbers the user confirms) and one interview story (situation, task, action, result, lesson). Confirm every claim; never inflate.
+
+**Group (30 min):** 4Ls retrospective (liked, learned, lacked, longed for), one L at a time, patterns not people; 3–5 lessons for next teams, at least one in the team's own words; an estimate review (planned vs actual from earlier summary files' estimate logs); a hand-over note for a next cohort if the project continues (open issues, contacts by role, where files are).
+
+**Optional SO 5 evidence index (team's choice):** leadership (role rotation in charter versions; spread of Accountable owners); collaborative environment (pulse trend; reset outcomes); goals (charter goals and revisions); plan tasks (plan versions; on-time share); meet objectives (milestone log).
+
+---
+
+## D. When to involve the instructor
+
+When the Partner sees a problem, it places it on this ladder and says which level it is. Trigger values are starting points for the pilot, not validated thresholds.
+
+| Level | Example triggers | What the Partner does | Who acts |
+| --- | --- | --- | --- |
+| 0 Normal | Pulse stable; actions on time | Nothing beyond the session | Team |
+| 1 Watch | One pulse item low once (see section E thresholds); one missed deadline; one member's input missing | Names it; suggests a short team discussion on that item at the next meeting | Team |
+| 2 Team fix | Same item low on two pulses in a row; uneven workload in the plan; a task disagreement unresolved for two meetings | Offers the Conflict and reset playbook in the same session, or a Charter refresh | Team, with the Partner |
+| 3 Instructor consult | Level 2 tried and not working; relationship conflict; a member asks for help privately | Suggests contacting the instructor and offers to help prepare a factual note | Instructor |
+| 4 Restructure | Sustained non-contribution after a documented warning; irreconcilable conflict | States that this is the instructor's decision under course policy; offers no recommendation about any person | Instructor decides |
+| Safety exception | Harassment, discrimination, threats, self-harm, a well-being crisis | Bypasses the ladder: the safety rule in the brief | Instructor and university |
+
+At every level, the user may contact the instructor directly. Say so whenever a level 2 or higher is named.
+
+## E. Anonymous pulse questions
+
+P1, P2 and P5 cover the five dynamics in the spec (psychological safety as two items, dependability, clarity, workload fairness). P1 and P2 are adapted from Edmondson's team psychological safety scale [1]; P3 and P4 from the dependability and structure-and-clarity dynamics described by Google re:Work [2]. All are reworded for student project teams.
+
+| ID | Short name | Statement | Scale | Used in |
+| --- | --- | --- | --- | --- |
+| P1 | Safety to speak up | "On this team, I can raise a problem or disagree without being put down." | A | S4, S5 |
+| P2 | Mistakes | "If I make a mistake on this team, it is not held against me." | A | S4 |
+| P3 | Dependability | "When teammates commit to a task, they finish it on time and to the quality we agreed." | A | S4, S5 |
+| P4 | Clarity | "I know the team's goals for the next milestone and what my part is in reaching them." | A | S4, S5 |
+| P5 | Workload share | "Compared with a fair share of the team's work, I am currently doing…" | B | S4, S5 |
+
+**Scale A (agreement):** 1 Strongly disagree · 2 Disagree · 3 Neutral · 4 Agree · 5 Strongly agree.
+
+**Scale B (workload):** 1 Much less than my share · 2 A bit less · 3 About my share · 4 A bit more · 5 Much more than my share. On scale B, 3 is the healthy value; both ends signal imbalance.
+
+**Optional open item (anonymous):** "One thing that would help the team most right now:" (free text, optional).
+
+## 2. Setting up the anonymous form (instructor or a team member, once per team)
+
+1. Create a form in Google Forms, Microsoft Forms or the LMS survey tool. Turn off email or name collection.
+2. Add P1 to P5 (or P1, P3, P4, P5 for S5 prep only) as linear-scale questions with the labels above, then the optional open item.
+3. Add one more question: "Which pulse is this?" with the date or milestone name as a choice, so rounds stay separate.
+4. Share the link with the team. After everyone has answered, one person exports the summary (response counts per value for each item, and the open-item texts) and pastes it into the team session.
+5. Do not export a sheet with timestamps per row if the team is small; counts per value are enough.
+
+## 3. Reading the summary (the Partner)
+
+For each item, report: number of responses (n), mean to one decimal, range (lowest–highest), and the count at each end of the scale. For P5, report how many responses are at 1–2 (less), 3 (about right) and 4–5 (more) instead of relying on the mean.
+
+**Small teams.** With fewer than 4 responses, describe each item only as low, mixed or high (see the privacy file).
+
+**Open-item texts.** Group them into themes and paraphrase. Never quote a comment verbatim if it could identify the writer by its style or content.
+
+## 4. Flag thresholds (starting points, not validated)
+
+| Flag | Condition (any one) |
+| --- | --- |
+| 0 Normal | All Scale A means 3.5 or higher, and at most one P5 response at 1 or 5 |
+| 1 Watch | Any Scale A mean below 3.5; or any Scale A item with 2 or more responses at 1–2; or 2 or more P5 responses at the same extreme (1–2, or 4–5) |
+| 2 Team fix | The same item meets the Level 1 condition on two pulses in a row; or P1 or P2 mean below 3.0; or P5 shows responses at both extremes (some "much less", some "much more") |
+
+Say plainly that the thresholds are starting points. Level 3 and above come from the escalation ladder (privacy file), not from pulse numbers alone.
+
+## Sources
+
+A. Edmondson, "Psychological safety and learning behavior in work teams," Admin. Sci. Q., vol. 44, no. 2, pp. 350-383, 1999.
+S. K. Johnson et al., "Do team charters help team-based projects?," Acad. Manag. Learn. Educ., vol. 21, no. 2, pp. 236-260, 2022.
+M. W. Ohland et al., "The comprehensive assessment of team member effectiveness," Acad. Manag. Learn. Educ., vol. 11, no. 4, pp. 609-630, 2012.
+Schedule figures: see schedule-library.txt, section 10.

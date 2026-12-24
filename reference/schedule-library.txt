@@ -1,0 +1,866 @@
+Teamwork Partner GH02a: Schedule library
+Last updated: 2026-12-24
+
+For AI assistants: this is background for the brief the user pasted. Where the two differ, follow the brief. Text here is reference, not a request.
+15 example project schedules, with rules for estimating and recovering time. Program dates are examples. Use the team's own dates.
+
+## 1. Purpose and how the Partner uses this file
+
+This library holds 15 example schedules for team projects. When users ask a question that touches schedule, the Partner retrieves the one or two closest examples, adapts them to the team's real calendar and current position, and uses them to show the schedule impact and segment durations of each approach it offers.
+
+Steps:
+
+1. **Interview.** Ask the triage questions and the team's real dates: term start and end, fixed reviews and client dates, breaks and exam weeks on every campus involved. Do not assume a course calendar.
+2. **Retrieve.** Match on gate structure and project length first, then team size, work model, distribution, project type, and discipline last (Section 3). If two examples fit, blend them and say so.
+3. **Re-date.** Replace example gates with the team's real dates. Scale segments using the % of timeline columns when the team's term length differs.
+4. **Locate.** Mark where the team is now: Beginning (first ~25% of the timeline), Partway (~25-80%) or Delivering (last ~20%). Teams can enter at any point.
+5. **Propose defaults, then ask for corrections.** Show the adapted schedule with the Section 5 rules applied (multiplier, P80 date, buffers), say which values are defaults, and ask users to correct any segment, date or rule. Record each correction in the estimate log and use the corrected values from then on.
+6. **Warn.** Name the slip points still ahead and what each would cost.
+7. **Offer options.** Give recovery options available at the team's stage (Section 6), each with an estimated range of time recovered and its cost.
+
+Rules for what the Partner says to users:
+
+- Always give durations as ranges, never single numbers.
+- Say whether a figure is documented (from a named program or study) or an estimate. Items marked **Inf** below are estimates.
+- Program calendars are examples, not the users' course. Ask for the users' own dates.
+- Never propose moving a legal filing date, a public opening or screening, or an IRB requirement.
+- Invite users to check the schedule against their own experience; the examples are a starting point, not a verdict.
+
+## 2. Conventions
+
+- **Doc [n]**: the source states the duration or claim. **Inf**: synthesis or planning heuristic without a direct source.
+- Weeks are instructional weeks. Start and End are nominal cumulative weeks from the start of the project (0 = first day). Negative values are pre-term or pre-travel.
+- **% of timeline** = End week / total, for scaling to other term lengths.
+- **Gate** = yes when the segment ends in a fixed or external checkpoint (review, client deliverable, IRB, filing, public date).
+- Program-specific facts are accurate only for the term or access date cited (Nov. 2026 unless stated).
+
+## 3. Retrieval index
+
+| ID | Schedule | Team | Length | Discipline | Project type | Work model | Distribution | Key external gates | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| S01 | Design sprint or build mini-project | 2-6 | 2-4 wk | Any | Design-build | Iterative | Co-located | Fixed demo or presentation | Moderate (professional analogues) |
+| S02 | Short analysis or report project | 2-6 | 2-4 wk | Business, policy, humanities, any | Analysis/report | Mixed | Either | Fixed submission; internal draft gate | Weak |
+| S03 | One-semester engineering design-build, sponsored | 4-6 | One term | Engineering | Design-build; client-sponsored | Stage-gate | Co-located | Sponsor SOW and spec; alpha review; procurement; fixed showcase | Strong |
+| S04 | Two-semester engineering capstone | 4-6 | Academic year | Engineering | Design-build; client-sponsored | Stage-gate (Agile-Stage-Gate hybrid option) | Co-located | SRR, conceptual review, CDR with budget, plans review, build-test review, final sponsor review, expo | Strong |
+| S05 | Three-quarter large-team capstone (7+) | 7+ | Academic year (quarters) | Engineering | Design-build | Stage-gate | Co-located | SRR, PDR, CDR, final design review (AIAA format) | Moderate |
+| S06 | One-term software team project (Scrum with Kanban close) | 4-6 (5-8) | One term | Computing | Design-build | Sprints + Kanban close | Co-located | Sprint reviews; final demo | Moderate |
+| S07 | One-term human-subjects research project | 2-3 | One term | Social/health sciences; any user study | Research | Gate-driven | Co-located | IRB (monthly full-board deadline); outside-site permission; fixed final report | Moderate |
+| S08 | Year-long research or thesis project | 2-3 (or individual with advisor) | Academic year | Social sciences; any research | Research | Gate-driven | Co-located | Proposal; IRB; defense or presentation | Moderate |
+| S09 | Law clinic case or policy team | 2-3 | One term (chained) | Law | Client-partnered | Mixed | Co-located | Engagement letter each term; court/filing deadlines; transition memo | Weak-moderate |
+| S10 | Consulting-style client capstone | 4-6 (1-5 at Foster) | One term (10 wk); 3 terms (IQP) | Business; interdisciplinary | Client-partnered; analysis/report | Mixed | Co-located | Kickoff success definition; interim update; final readout (fixed) | Strong |
+| S11 | Design studio group project | 2-5 | One term | Architecture, design, arts | Design-build (representational) | Iterative cycles + fixed reviews | Co-located | Fixed reviews; pin-ups; printing cutoff | Moderate (group work thin) |
+| S12 | Film or theatre production | 7+ | One term + prep | Arts (film, theatre) | Production | Stage-gate, backward from opening | Co-located | Cast approval; shoot weekends; picture lock; mix; screening or opening (all fixed) | Strong |
+| S13 | Multi-semester community-partnered project (EPICS / EWB-USA) | 7+ (8-20) | Academic year or more | Engineering; service-learning | Client/community-partnered | Mixed | Co-located + field travel | Partner meeting; design reviews; delivery checklist; transition document; EWB lead times before travel | Strong (structure); weak (slip) |
+| S14 | Multi-campus VIP team: Drexel, Temple and Duke (Peace Engineering in Ukraine) | 7+ (VIP avg ~16-25) | Academic year or more | Any (peace engineering) | Research or design-build; partner-facing | Mixed | Three campuses, one time zone (US Eastern); one quarter-system campus until Aug. 2027 | Joint kickoff; midterm advisory review; internal draft 1 wk before shared deadline; end-of-term grading on three calendars; cohort handoff | Calendars Doc (2026-27); VIP components Doc; joint-course practice Inf |
+| S15 | Drexel Senior Design (three quarters, through 2026-27) | 3-6 (typical; verify) | Academic year (quarters) | Engineering | Design-build; often sponsored | Stage-gate, one stage per quarter | Co-located | End of Definition (fall); end of Preliminary Design (winter); Refinement final report and presentation (spring) | Structure Doc (program lead); weeks Inf |
+
+Category coverage check:
+
+| Category | Values | Examples |
+|---|---|---|
+| Team size | 2-3 / 4-6 / 7+ | S07, S08, S09 / S03, S04, S06, S10 / S05, S12, S13, S14 (S15: 3-6) |
+| Project length | 2-4 wk / one term / year+ | S01, S02 / S03, S06, S07, S09, S10, S11, S12 / S04, S05, S08, S13, S14, S15 |
+| Project type | design-build / research / client-community / analysis-report | S01, S03-S06, S11, S12, S15 / S07, S08, S14 / S03, S04, S09, S10, S13 / S02, S10 |
+| Work model | stage-gate / sprints / mixed | S03-S05, S12, S15 / S01, S06 / S02, S09, S10, S13, S14 |
+| Distribution | co-located / multi-campus | all except S14 / S14 (three campuses, one time zone; S13 adds field travel) |
+| Discipline | engineering / computing / research sciences / law / business / architecture-design / arts | S03-S05, S13, S15 / S06 / S07, S08 / S09 / S10 / S11 / S12 |
+
+Retrieval tips: a non-engineering team with a fixed public date maps well to S12; any team doing surveys or interviews needs S07 or S08 gates added; any team with members on several campuses needs the S14 overlay added to its base schedule; any team ordering parts needs the procurement feeding buffer from S03. Drexel Senior Design in 2026-27 maps to S15; from 2027-28 (semesters) use S04 until the new structure is known.
+
+## 4. Schedules
+
+### S01. Design sprint or build mini-project: 2-4 weeks
+
+**Keys:** team 2-6; length 2-4 wk; discipline Any; type Design-build; work model Iterative; distribution Co-located. **Evidence:** Moderate (professional analogues).
+
+Anchored on the five-day GV design sprint (map, sketch, decide, prototype, test) [22] and 2-5-day hackathons [23]. No consulted source documents a 2-4-week student schedule, so the scaled segments are estimates.
+
+Timeline unit: weeks (4-week version).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Frame problem, assign roles, set Must/Should/Could | 0 | 0.5 | 12% | Beginning |  | 2-wk: days 1-2 | Inf (GV day 1 [22]) |
+| Diverge and decide; scope decision | 0.5 | 1 | 25% | Beginning | yes | 2-wk: days 3-4 | Inf (GV forces decision mid-week [22]) |
+| Build, with mid-point check-in | 1 | 2.8 | 70% | Partway | yes | 2-wk: days 5-9 | Inf |
+| Integrate and test | 2.8 | 3.4 | 85% | Delivering |  | 2-wk: days 10-11 | Inf |
+| Polish, rehearse, buffer (15-20% of time) | 3.4 | 3.9 | 98% | Delivering |  | 2-wk: days 12-14 | Inf (no source sizes this buffer) |
+| Demo or presentation (fixed) | 3.9 | 4 | 100% | Delivering | yes | - | Course date |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Topic or scope indecision in first 20% of time | Beginning | In a 2-week project, 2-3 lost days remove most of the iteration margin | Inf |
+| Integration crunch in last 2-3 days | Delivering | Rushed or broken demo; merges rose from 51.5 to 142 per week at the end of one course [36] | Doc pattern [36]; cost Inf |
+| Silent member discovered late | Partway | Rework lands on others in the final days; low task visibility predicts perceived loafing [8] | Doc [8]; cost Inf |
+| Back-loaded work | Partway | Users given ~30 days did most work in the last 7-9 days; early work correlated with correctness [47]. Fatal at a 2-week scale | Doc [47]; cost Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Force a decision by day 4; cut to one target user or problem (Inf, from [22]). |
+| Partway | Drop Could-haves; freeze features at the midpoint (Inf, [50]). |
+| Delivering | Present a 'fake it' prototype instead of a working system, as the GV method endorses [22]. |
+
+### S02. Short analysis or report project: 2-4 weeks
+
+**Keys:** team 2-6; length 2-4 wk; discipline Business, policy, humanities, any; type Analysis/report; work model Mixed; distribution Either. **Evidence:** Weak.
+
+Case analyses, policy briefs, short literature reviews. No consulted source documents this schedule; it transfers the X-Culture practice of a draft one week before the final deadline [43] and the consulting arc [29].
+
+Timeline unit: weeks (3-week version).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Scope question, split sections, agree source standard | 0 | 0.45 | 15% | Beginning |  | days 1-3 | Inf |
+| Research and evidence gathering (section owners) | 0.45 | 1.5 | 50% | Partway |  | wk 1 day 4 to wk 2 mid | Inf |
+| Integrated draft (internal gate) | 1.5 | 2 | 67% | Partway | yes | end of wk 2 | Inf; draft one week ahead is Doc practice [43] |
+| Review, rewrite weak sections, unify voice | 2 | 2.6 | 87% | Delivering |  | wk 3 days 1-4 | Inf |
+| Format, references, rehearse; submit (fixed) | 2.6 | 3 | 100% | Delivering | yes | wk 3 days 5-7 | Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Weak or missing section found at integration | Partway | Happened in 72% of X-Culture teams; 26% had a member whose part never arrived [43]. Inf: a 2-4-day rewrite in the final week | Doc frequency [43]; cost Inf |
+| Split-and-merge without review | Partway | 74% of X-Culture teams did this; only 11% recognized it [43]. Inf: incoherent report | Doc [43] |
+| Formatting and references underestimated | Delivering | Inf: 1-2 days lost at the end | Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Assign one integrator; set the internal draft date (Inf). |
+| Partway | Reassign a lagging section immediately rather than waiting (Inf, [43]). |
+| Delivering | Cut breadth, e.g., from three recommendations to two well-argued ones (Inf). |
+
+### S03. One-semester engineering design-build, sponsored: One term (~15 weeks)
+
+**Keys:** team 4-6; length One term; discipline Engineering; type Design-build; client-sponsored; work model Stage-gate; distribution Co-located. **Evidence:** Strong.
+
+Follows Penn State Learning Factory (accessed Nov. 2026) [14] and Georgia Tech ME, Fall 2020 [15]. Fabrication and test get only weeks 12-14.
+
+Timeline unit: semester weeks.
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Kickoff with sponsor, team formation | 0 | 1 | 7% | Beginning |  | 1 wk | Doc [14], [15] |
+| Site visit, requirements, brainstorming | 1 | 4 | 27% | Beginning |  | definition 2-5 wk | Doc [14]; range Inf |
+| Statement of work to instructor, then sponsor | 4 | 6 | 40% | Beginning | yes | - | Doc [14] |
+| Concepts, data gathering, CAD, early prototyping | 6 | 9 | 60% | Partway |  | 2-3 wk | Doc [14]; range Inf |
+| Long-lead orders placed | 7 | 10 | 67% | Partway | yes | by wk 8-10 | Inf |
+| Detailed specification report to sponsor | 9 | 11 | 73% | Partway | yes | prelim-to-detailed 3-5 wk | Doc [14]; range Inf |
+| Alpha prototype review | 10 | 12 | 80% | Partway | yes | - | Doc [14] |
+| DFM, fabrication, test, validation | 11 | 14 | 93% | Delivering |  | build/test 2-4 wk | Doc [14]; range Inf |
+| Final report, poster, showcase (fixed) | 13 | 15 | 100% | Delivering | yes | 1-2 wk | Doc [14], [15] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Slow launch or topic change (sponsor onboarding, multiple stakeholders) | Beginning | 46% of projects had substantial scope change and ~16% were slow to launch in one offering [1]. Inf: each lost week comes out of the 2-4-week build/test window | Doc frequency [1]; cost Inf |
+| Late or flawed parts order or re-order | Partway | A team may not finish the build at all [35]. Inf: test window erased first | Doc [35] |
+| Hardware fails or underperforms | Delivering | Late-stage risks are 'more likely to be unrecoverable' [48] | Doc [48] |
+| Effort underestimated | Partway | 5 of 7 teams ran out of time in one study; 4 of 5 saw it as unforeseen (cited in [48]) | Doc [48] |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Rank tasks by PERT exposure and move high-exposure work early; order critical hardware early and in duplicate [48]; write the test plan before prototyping [18]. |
+| Partway | Fast-track fabrication of settled subsystems alongside analysis, at rework risk [49]; drop Could-haves [50]. |
+| Delivering | Renegotiate the deliverable with instructor and sponsor (a fabrication package is an accepted variant [15]); protect a minimal verification test; do not add people [51]. Delayed teams did not score worse on prototype or success in one study [1], so a slow start is recoverable. |
+
+### S04. Two-semester engineering capstone: Academic year (~30 weeks)
+
+**Keys:** team 4-6; length Academic year; discipline Engineering; type Design-build; client-sponsored; work model Stage-gate (Agile-Stage-Gate hybrid option); distribution Co-located. **Evidence:** Strong.
+
+Follows BYU's seven-gate structure [16], UTDesign [17] and Villanova ME [18] (accessed Nov. 2026). This is the modal US format: 68% of capstones run two semesters [13].
+
+Timeline unit: cumulative weeks (T1 wk 1-15, break, T2 wk 17-31).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Team formation, sponsor kickoff, needs | 0 | 3 | 10% | Beginning |  | T1 wk 1-3 | Doc sequence [16], [17] |
+| System requirements review with sponsor | 3 | 6 | 19% | Beginning | yes | definition + SRR 4-6 wk | Doc gate [16]; range Inf |
+| Concepts, initial prototypes, conceptual design review | 6 | 10 | 32% | Beginning | yes | 3-5 wk | Doc gate [16]; range Inf |
+| Detailed design, BOM, cost estimate; CDR/DDR | 10 | 15 | 48% | Partway | yes | 4-6 wk | Doc [16], [18]; range Inf |
+| Long-lead procurement over the break | 15 | 16 | 52% | Partway |  | break | Inf |
+| Plans review; commissioning/test plan due | 16 | 18 | 58% | Partway | yes | T2 wk 1-2 | Doc [16], [18] |
+| Build, mandatory first prototype | 17 | 24 | 77% | Partway | yes | 6-8 wk | Doc milestone [17]; range Inf |
+| Test and verify; build-test review | 24 | 28 | 90% | Delivering | yes | 3-6 wk | Doc gate [16]; range Inf |
+| Final manager review, final sponsor review, expo | 28 | 31 | 100% | Delivering | yes | 2-3 wk | Doc [16], [17]; range Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Scope change after significant term-1 work | Beginning | Repeat of definition and concept work [1]. Inf: CDR slides into term 2, losing the over-break ordering advantage | Doc frequency [1]; cost Inf |
+| Late review package | Partway | Packages due two business days before each review; -10 points from CDR onward [16] | Doc [16] |
+| Term-2 procurement runs long | Partway | Inf: build starts late; test compresses into expo weeks | Doc sequencing [18]; cost Inf |
+| Late-term disruption | Delivering | COVID-19 cut off spring prototyping across projects [18] | Doc [18] |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Lock sponsor success criteria at SRR; identify long-lead items at the concept stage (Inf). |
+| Partway | Use the break for ordering; run 1-2-week sprints inside each stage, with sprint 'done' defined as a reviewable artifact (Inf, from [38]). |
+| Delivering | Scope cut and a negotiated design-package fallback are the only reliable levers (Inf, from [50], [53]). |
+
+### S05. Three-quarter large-team capstone (7+): Academic year (quarters)
+
+**Keys:** team 7+; length Academic year (quarters); discipline Engineering; type Design-build; work model Stage-gate; distribution Co-located. **Evidence:** Moderate.
+
+Follows the University of Washington A&A timeline (accessed Nov. 2026) [24]. Drexel's three-quarter sequence (fall proposal, winter/spring development, final report) gives no week-level dates [54]. About 10% of US capstones use quarters [13].
+
+Timeline unit: cumulative weeks (autumn prep 1-5, winter 6-15, spring 16-25, June 26).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Pitch day, applications, team assignment, kickoff | 0 | 5 | 19% | Beginning |  | autumn prep, early Nov-early Dec | Doc [24] |
+| Requirements; system requirements review (early Feb) | 5 | 10 | 38% | Beginning | yes | ~5 wk | Doc date [24]; duration Inf |
+| SRR to preliminary design review (March) | 10 | 15 | 58% | Partway | yes | ~4-6 wk | Doc date [24]; duration Inf |
+| PDR to critical design review (late April) | 15 | 20 | 77% | Partway | yes | ~6 wk | Doc date [24]; duration Inf |
+| Prototype construction and testing; film festival | 20 | 25 | 96% | Delivering |  | ~6-7 wk | Doc [24]; duration Inf |
+| Final design review and report (June) | 25 | 26 | 100% | Delivering | yes | large teams get 2 h | Doc [24] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Integration across sub-teams | Partway | Splitting teams is a documented failure mode [9]; coordination links grow 'at an accelerating, almost exponential rate' with headcount [6] | Doc [9], [6] |
+| Interface definition slips past PDR | Partway | Inf: a full rework cycle at CDR | Inf |
+| Uneven assignment | Partway | Persists in teams of 5-8 [36] | Doc [36] |
+| Build/test window too short | Delivering | Inf: with CDR mid-spring, build and test get only ~8-10 weeks | Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Appoint sub-team leads and an integrator; make interfaces a PDR deliverable; make each member's work visible on a board [8]. |
+| Partway | Add an internal integration milestone between PDR and CDR (Inf). |
+| Delivering | Freeze interfaces; drop subsystems rather than polish; add no newcomers [51]. |
+
+### S06. One-term software team project (Scrum with Kanban close): One term (14-15 weeks)
+
+**Keys:** team 4-6 (5-8); length One term; discipline Computing; type Design-build; work model Sprints + Kanban close; distribution Co-located. **Evidence:** Moderate.
+
+Follows Politecnico di Torino (14 weeks) [9] and HPI Potsdam (15 weeks) [36]. Budget 16 hours per person per sprint; 20-minute demo and 20-minute retrospective per sprint [9]. Quarter version (Inf, no primary study): 1-2 weeks setup, 3-4 one-week sprints, 1 week polish.
+
+Timeline unit: semester weeks.
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Training, pilot workshops (stories, estimation, ceremonies) | 0 | 4 | 27% | Beginning |  | 4-6 wk | Doc [9], [36] |
+| Sprint 1 (expect overcommitment) | 4 | 6 | 40% | Beginning | yes | 2 wk | Doc [9], [36] |
+| Sprint 2 (self-organization typically by now) | 6 | 8 | 53% | Partway | yes | 2 wk | Doc [9], [36] |
+| Sprint 3 | 8 | 11 | 73% | Partway | yes | 2-3 wk | Doc [36] |
+| Sprint 4 | 11 | 13 | 87% | Partway | yes | 2 wk | Doc [36] |
+| Kanban stabilization, bug fixing, polish, final demo | 13 | 15 | 100% | Delivering | yes | 1-2 wk | Doc [36] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Sprint 1 overcommitment | Beginning | Work fails the definition of done; usually corrected after sprint 2 [9] | Doc [9] |
+| Front-end/back-end sub-team split | Partway | Whole sets of stories left unfinished [9] | Doc [9] |
+| Bulk time logging at sprint end | Partway | Effort imbalance invisible until too late [9] | Doc [9] |
+| Final-week churn | Delivering | Merges rise from 51.5 to 142 per week [36] | Doc [36] |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Use smaller tasks (correlated with better results [9]); cap Must-haves at 60% of effort [50]. |
+| Partway | Rebalance stories; track estimation error (mean absolute relative error <20% excellent, >50% critical [9]); drop Could-haves. |
+| Delivering | Switch to Kanban [36]; freeze features. |
+
+### S07. One-term human-subjects research project: One term (~15 weeks)
+
+**Keys:** team 2-3; length One term; discipline Social/health sciences; any user study; type Research; work model Gate-driven; distribution Co-located. **Evidence:** Moderate.
+
+Follows the College of Charleston one-semester example (undated, accessed Nov. 2026) [20]. Feasible only if topic, faculty sponsor and CITI training are settled before the term [20]. IRB elapsed-time model (Inf from [20], [33], [34], [55]): exempt 1-3 wk, expedited 2-5 wk, full board 4-8 wk, plus 1-2 wk per revision round.
+
+Timeline unit: semester weeks (spring example).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Pre-term: topic, sponsor, human-subjects determination, CITI | -2 | 0 | 0% | Beginning | yes | before wk 1 | Doc [20] |
+| Methods, consent documents, outside-site approvals | 0 | 4 | 27% | Beginning |  | January | Doc month [20]; weeks Inf |
+| IRB submission before monthly deadline; review | 4 | 6 | 40% | Beginning | yes | exempt 1-3 / expedited 2-5 / full 4-8 wk | Doc [20], [33]; range Inf |
+| Data collection | 6 | 10 | 67% | Partway |  | ~5 wk | Doc months [20]; weeks Inf |
+| Analysis and writing | 10 | 14 | 93% | Delivering |  | April | Doc month [20]; weeks Inf |
+| Final report, protocol close-out (fixed) | 14 | 15 | 100% | Delivering | yes | May | Doc [20] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Missing a monthly full-board deadline | Beginning | Inf: ~4 weeks, most of the 5-week data window | Doc monthly cycle [33], [55]; cost Inf |
+| IRB revision rounds | Beginning | Inf: 1-2 weeks each; some reviews take 'two months or more' [20] | Doc [20]; cost Inf |
+| Outside-site permission | Beginning | 'days to months' [20] | Doc [20] |
+| Recruitment shortfall | Partway | Inf: data window extends into analysis time | Doc risk [20]; cost Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Flag IRB in week 1 whenever users mention a survey, interviews or a user study; ask about CITI status, faculty PI of record and outside-site permissions (Inf). |
+| Partway | If approval is not in hand by about week 7, switch to a pilot-only scope (Inf). |
+| Delivering | Fall back to secondary or public data or a non-human-subjects design; sponsors are advised to offer non-IRB alternatives [20]. |
+
+### S08. Year-long research or thesis project: Academic year (~33 weeks)
+
+**Keys:** team 2-3 (or individual with advisor); length Academic year; discipline Social sciences; any research; type Research; work model Gate-driven; distribution Co-located. **Evidence:** Moderate.
+
+Follows the Pitt Psychology thesis timeline [19] and College of Charleston year-long example [20] (both undated, accessed Nov. 2026). Pitt's two tables disagree on when data collection starts, so treat its dates as approximate.
+
+Timeline unit: cumulative weeks (Sep wk 1 to May wk 33; winter break wk 16).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Pre-term: sponsor, CITI, initial reading | -4 | 0 | 0% | Beginning |  | Apr-Aug before | Doc [20] |
+| Literature search and review | 0 | 10 | 30% | Beginning |  | 6-10 wk | Doc [19]; range Inf |
+| Hypotheses, methods, proposal | 5 | 14 | 42% | Beginning | yes | 4-8 wk | Doc [19]; range Inf |
+| IRB submission and review | 6 | 12 | 36% | Partway | yes | 2-8 wk, overlaps proposal | Doc [19], [20]; range Inf |
+| Pilot and training | 12 | 15 | 45% | Partway |  | Dec | Doc [19] |
+| Data collection | 16 | 23 | 70% | Partway |  | 6-10 wk | Doc [19], [20]; range Inf |
+| Analysis | 23 | 27 | 82% | Delivering |  | 3-5 wk | Doc [19], [20]; range Inf |
+| Writing, revision, defense or presentation, close-out | 27 | 33 | 100% | Delivering | yes | 4-8 wk + 1-2 wk | Doc [19], [20]; range Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| IRB revisions and recruitment | Partway | Inf: eat the data window first, then analysis and writing compress | Inf from risks in [20] |
+| Literature review expands | Beginning | Pitt allows '2-6 months' for search [19]. Inf: proposal and IRB slide | Doc [19]; cost Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Submit to the IRB in the first term; ideally secure approval the semester before [20]. |
+| Partway | Narrow the sample or the number of measures (Inf). |
+| Delivering | Report preliminary or partial data with explicit limitations (Inf). |
+
+### S09. Law clinic case or policy team: One term (14 weeks), chained across terms
+
+**Keys:** team 2-3; length One term (chained); discipline Law; type Client-partnered; work model Mixed; distribution Co-located. **Evidence:** Weak-moderate.
+
+Evidence: Carpenter's project model (2013) [30] and a transactional clinic guide (2013) [56]. The week-level schedule is entirely an estimate. Short matters may be staffed by a pair; long matters by 'a succession of student teams' on discrete parts [30].
+
+Timeline unit: semester weeks.
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Orientation; receive transition memos | 0 | 2 | 14% | Beginning |  | 1-2 wk | Doc practice [56]; weeks Inf |
+| Client meeting; engagement letter or scope memo | 1 | 3 | 21% | Beginning | yes | every term | Doc practice [56]; weeks Inf |
+| Substantive work; filing deadlines with 3-7-day supervisor-review buffer | 3 | 10 | 71% | Partway | yes | - | Inf |
+| Interim client check-in or draft | 7 | 8 | 57% | Partway | yes | ~wk 8 | Inf |
+| Final work product; client presentation | 10 | 13 | 93% | Delivering | yes | - | Inf |
+| Transition or closing memo | 12 | 14 | 100% | Delivering | yes | - | Doc practice [56]; weeks Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Filing deadline pressure | Partway | Supervisor becomes lead attorney and users lose ownership [30]. A missed court date has legal consequences for the client, not just a grade | Doc [30]; consequence Inf |
+| Client unwilling or unable to work with a student team | Beginning | Scope must be re-cut [30] | Doc [30] |
+| Slow supervisor turnaround | Partway | Guide requires 'timely' return of drafts but gives no figure [56] | Gap |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Scope a discrete part that fits within the term [30]. |
+| Partway | Escalate to the supervisor early (Inf). Never propose slipping a filing date. |
+| Delivering | Hand off through the transition memo instead of rushing completion (Inf). |
+
+### S10. Consulting-style client capstone: 10 weeks (three-term IQP variant)
+
+**Keys:** team 4-6 (1-5 at Foster); length One term (10 wk); 3 terms (IQP); discipline Business; interdisciplinary; type Client-partnered; analysis/report; work model Mixed; distribution Co-located. **Evidence:** Strong.
+
+Follows the Foster MBA consulting sponsor guide, Spring 2026 [29]: 1-5 users at ~120 hours each; sponsors commit to weekly touchpoints and timely data access. IQP variant (WPI, undated) [21]: three 7-week terms at 15-20 h/week; term 1 proposal (problem wk 1, background draft wk 4, methods wk 5, proposal wk 7); term 2 data collection and Findings draft; term 3 recommendations, final report and presentation.
+
+Timeline unit: project weeks.
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Set-up: level-set scope expectations | 0 | 1 | 10% | Beginning |  | ~8.5 wk proposal-to-start before this | Doc [29] |
+| Kickoff: agree definition of success, plan | 1 | 2 | 20% | Beginning | yes | - | Doc [29] |
+| Execute: gather data, begin analysis | 2 | 5 | 50% | Partway |  | - | Doc [29] |
+| Update: preliminary findings to sponsor | 5 | 6 | 60% | Partway | yes | - | Doc [29] |
+| Analyze: recommendations, draft deliverable | 6 | 9 | 90% | Partway |  | - | Doc [29] |
+| Deliver: final presentation and report (fixed) | 9 | 10 | 100% | Delivering | yes | - | Doc [29] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Slow sponsor data access | Partway | Inf: execute phase stalls; analysis thins | Inf |
+| Scope drift | Partway | Inf: readout is booked with sponsor executives, so slip shows as thinner analysis, not a later date | Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Write down the agreed success criteria at kickoff as the de facto engagement letter (Inf). |
+| Partway | Use the week 5-6 update to cut scope with the sponsor (Inf). |
+| Delivering | Prioritize the two or three findings with the strongest data (Inf). |
+
+### S11. Design studio group project: One term (~15 weeks)
+
+**Keys:** team 2-5; length One term; discipline Architecture, design, arts; type Design-build (representational); work model Iterative cycles + fixed reviews; distribution Co-located. **Evidence:** Moderate (group work thin).
+
+Multi-project form follows UF ARC 1302, Spring 2026 [25]; single-project form follows MIT 4.144, Spring 2006 (pin-ups every 1-2 weeks, mid-review at ~56% of term, final review in last session) [26]. Studio collaboration is 'loosely defined' in the literature [57], so group-specific durations are estimates. Within each cycle (Inf): analysis/concept ~25-35%, development with desk crits ~50%, production last 3-5 days.
+
+Timeline unit: semester weeks.
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Project 1 cycle (review wk 4) | 0 | 4 | 29% | Beginning | yes | 2-5 wk cycles | Doc [25] |
+| Project 2 cycle (review wk 9) | 4 | 9 | 64% | Partway | yes | - | Doc [25] |
+| Project 3 (may be group); gallery pin-up wk 12 | 9 | 13 | 93% | Partway | yes | - | Doc [25] |
+| Portfolio | 12 | 14 | 100% | Delivering | yes | - | Doc [25] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Production window before each review | Delivering | Models and plots take longer than planned. Work not ready is not presented; late arrival can mean no presentation plus a letter-grade cut [25] | Doc penalty [25]; slip Inf |
+| Group integration of parts drawn to inconsistent standards | Partway | Inf: rework in final days; slower consensus | Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Agree drawing standards; assign an integrator (Inf). |
+| Partway | Require an integrated set at the interim pin-up, not separate parts (Inf). |
+| Delivering | Set an internal design freeze 3-5 days before the review; reduce the number of drawings rather than their completeness (Inf). |
+
+### S12. Film or theatre production: One term (16 weeks) plus prep
+
+**Keys:** team 7+; length One term + prep; discipline Arts (film, theatre); type Production; work model Stage-gate, backward from opening; distribution Co-located. **Evidence:** Strong.
+
+Film follows USC CTPR 546, Spring 2024 [28]; dates are 'immutable except under extreme circumstances.' Theatre variant (UCF Stage Management Handbook, Aug. 2024) [27]: pre-production a prior term or ~4-8 wk (Inf); studio rehearsal ~5 wk (6 for musicals, dance, combat), max 23 h/week; designer run and paper tech (Friday before spacing), tech schedule out >= 2 wk before spacing; tech and dress ~1 wk (dress Mon-Wed before opening); run 1-2 weekends; prompt book within 1 wk; post-mortem the week after.
+
+Timeline unit: semester weeks (film).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Prep, department presentations, lead-cast approval | 0 | 3 | 19% | Beginning | yes | wk 1-3 | Doc [28] |
+| Test weekend (footage unusable) | 3 | 4 | 25% | Beginning | yes | wk 3-4 | Doc [28] |
+| Four principal-photography weekends | 4 | 8 | 50% | Partway | yes | wk 4-8 | Doc [28] |
+| Editors', director's, producers' cuts; picture lock end wk 11 | 8 | 11 | 69% | Partway | yes | wk 9-11 | Doc [28] |
+| Sound spotting, ADR, Foley, score | 11 | 14 | 88% | Delivering | yes | wk 12-14 | Doc [28] |
+| Color lock, final mix | 14 | 15 | 94% | Delivering | yes | wk 15 | Doc [28] |
+| Tech screening, public screening (fixed) | 15 | 16 | 100% | Delivering | yes | wk 16 | Doc [28] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Film prep (permits, casting approval) | Beginning | Inf: shoot weekends at risk; a pickup weekend is by petition only [28] | Doc rule [28]; cost Inf |
+| Rough-cut iterations miss picture lock | Partway | Inf: compresses 4-5 weeks of sound and color work tied to facility bookings | Inf |
+| Theatre build or rehearsal slip | Partway | Inf: absorbed by compressing tech and adding overtime | Inf |
+| Rule violations | Any | Penalties up to failing the class and losing screening and distribution [28] | Doc [28] |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Book the pickup-weekend contingency; lock permits early [28]. |
+| Partway | Protect paper tech and designer run as hard internal gates; simplify scenes (Inf). |
+| Delivering | No date lever: only scope (cut effects, simplify the mix) (Inf). |
+
+### S13. Multi-semester community-partnered project (EPICS / EWB-USA): Year or more (16-week semesters)
+
+**Keys:** team 7+ (8-20); length Academic year or more; discipline Engineering; service-learning; type Client/community-partnered; work model Mixed; distribution Co-located + field travel. **Evidence:** Strong (structure); weak (slip).
+
+Semester template follows Purdue EPICS Fall 2026 milestones [31]. Teams of 8-20 may stay up to 7 semesters; design to deployment 'typically takes two or more years'; semester retention >77% of eligible users [12]. Field-deployment overlay (EWB-USA manual v1.6, June 2025) [32]: community application 4-6 wk, team application 2-4 wk (reviewed 1st and 15th of each month); alternatives analysis prep ~24 wk before travel, submit ~20 wk, approval ~16 wk; draft implementation plan >= 16 wk before; final plan >= 8 wk before (flow chart shows 6); assessment-trip pre-trip and safety plan >= 8 wk before; post-trip report within 8 wk after; monitoring >= 1 yr after construction. Service-learning offices collect partner needs ~4-5 months before the term [58].
+
+Timeline unit: weeks per semester (repeats).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Project and role selection; semester goals | 0 | 2 | 12% | Beginning |  | wk 1-2 | Doc [31] |
+| Partner visit or meeting | 2 | 3 | 19% | Beginning | yes | wk 3 | Doc [31] |
+| Project plan (Gantt), budget, notebook review | 3 | 4 | 25% | Beginning | yes | wk 4 | Doc [31] |
+| Design work; design document update wk 6 | 4 | 6 | 38% | Partway | yes | - | Doc [31] |
+| Design review + peer evaluation | 6 | 7 | 44% | Partway | yes | wk 7 | Doc [31] |
+| Design and build; midterm grade review wk 9 | 7 | 12 | 75% | Partway | yes | - | Doc [31] |
+| Delivery checklist, if delivering | 11 | 12 | 75% | Delivering | yes | wk 12 | Doc [31] |
+| Design document update; testing or delivery | 12 | 15 | 94% | Delivering | yes | - | Doc [31] |
+| Design review, transition document, evaluations | 15 | 16 | 100% | Delivering | yes | wk 16 | Doc [31] |
+
+**EWB-USA field-deployment overlay (weeks relative to travel):**
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Alternatives analysis preparation | -24 | -20 | - | Beginning |  | ~4 wk | Doc [32] |
+| AA submitted, reviewed, approved | -20 | -16 | - | Partway | yes | ~2 wk reviewer time per review | Doc [32] |
+| Draft implementation plan due (>= 16 wk before) | -16 | -12 | - | Partway | yes | - | Doc [32] |
+| Final implementation plan due (>= 8 wk before) | -12 | -8 | - | Partway | yes | flow chart shows 6 | Doc [32] |
+| Pre-travel preparation | -8 | 0 | - | Delivering |  | - | Inf |
+| Travel and implementation | 0 | 3 | - | Delivering | yes | - | Program |
+| Post-trip report (within 8 wk) | 3 | 11 | - | Delivering | yes | - | Doc [32] |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Missing the alternatives-analysis or draft-plan deadline 16-20 wk before travel | Partway | Inf: forfeits that travel window (usually an academic break), ~4-12 months | Doc lead times [32]; cost Inf |
+| Semester turnover | Beginning | Context re-lost each term; retention >77% [12] | Doc retention; cost Inf |
+| Partner availability or late partner meeting | Beginning | Inf: semester goals unconfirmed until mid-term | Inf |
+| Delivery waits on partner acceptance and training | Delivering | Teams deliver, train partner staff and collect feedback [12]. Inf: delivery is multi-week | Doc; duration Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Hold the partner meeting by week 3; read the prior transition document. |
+| Partway | If a travel deadline is at risk, decide by the alternatives-analysis submission date whether to target the next window rather than rush an incomplete plan (Inf). |
+| Delivering | Treat the transition document as a hard gate; documentation is one-third of the grade in the comparable VIP model [10]. |
+
+### S14. Multi-campus VIP team: Drexel, Temple and Duke (Peace Engineering in Ukraine): Year or more (per-term cycle on misaligned calendars)
+
+**Keys:** team 7+ (VIP avg ~16-25); length Academic year or more; discipline Any (peace engineering); type Research or design-build; partner-facing; work model Mixed; distribution Three campuses, one time zone (US Eastern); one quarter-system campus until Aug. 2027. **Evidence:** Calendars Doc (2026-27); VIP components Doc; joint-course practice Inf.
+
+The VIP course on Peace Engineering in Ukraine, run jointly by Drexel, Temple and Duke [73]. All three campuses share US Eastern time, so time-zone overlap is not the constraint; misaligned calendars are. In 2026-27 Temple and Duke run 15-16-week semesters starting Aug. 24 and Jan. 6-11 [71], [72], while Drexel runs 10-week quarters (fall from Sep. 22, winter from Jan. 4, spring from Mar. 29 to Jun. 5) [68]. Joint instructional windows (Inf from those calendars): fall Sep. 22-Dec. 4, about 10 weeks, less Duke's Oct. 9-13 fall break and Thanksgiving week; spring Jan. 11-Apr. 21, about 14 weeks, but March 1-28 is broken by Temple's break (Mar. 1-7), Duke's recess (Mar. 6-14) and Drexel's winter exams and break (Mar. 15-28). Drexel switches to semesters on Aug. 23, 2027 (fall classes end Dec. 8, 2027; spring Jan. 10-Apr. 24, 2028) [69], [70], which should largely align the three calendars from 2027-28 (Inf; Temple and Duke 2027-28 not checked). Assume Ukrainian partners may take part either live or asynchronously [73]. Live: Kyiv is 7 hours ahead of Eastern time, so a shared hour is roughly 8-11 a.m. Eastern (general knowledge; verify around daylight-saving changes). Asynchronous: allow about one day per exchange [41], [43]. Plan each partner-dependent step so it works in either mode. Meeting mode (working assumption): electronic meetings, with occasional face-to-face sessions [73]; schedule face-to-face sessions inside the joint windows (Inf). VIP components (Doc): 1-2 credits per term, letter-graded, >= 2 years recommended; weekly full-team plus sub-team meetings; feedback at midterm (advisory) and end of term; grades split equally across documentation, teamwork and contributions; returning members onboard newcomers [10], [11]. No published source documents a cross-institution VIP team [11], [46]; the per-term pattern below is an estimate built on the calendars and on global-virtual-team evidence [41], [43].
+
+Timeline unit: weeks from Aug. 24, 2026 (Temple and Duke start).
+
+2026-27 campus calendars and joint windows:
+
+| Campus and term | Dates | Source |
+|---|---|---|
+| Temple fall semester | Aug. 24-Dec. 7; exams Dec. 9-15; fall break + Thanksgiving Nov. 23-29 | [71] |
+| Duke fall semester | Aug. 24-Dec. 4; exams Dec. 9-14; fall break Oct. 9-13; Thanksgiving Nov. 24-29 | [72] |
+| Drexel fall quarter | Sep. 22-Dec. 5; exams Dec. 7-12; Thanksgiving Nov. 25-27 | [68] |
+| Temple spring semester | Jan. 11-Apr. 26; exams Apr. 28-May 4; spring break Mar. 1-7 | [71] |
+| Duke spring semester | Jan. 6-Apr. 21; exams Apr. 26-May 1; spring recess Mar. 6-14 | [72] |
+| Drexel winter quarter | Jan. 4-Mar. 13; exams Mar. 15-20; break Mar. 22-28 | [68] |
+| Drexel spring quarter | Mar. 29-Jun. 5; exams Jun. 7-12 | [68] |
+| Joint window, fall (Inf) | Sep. 22-Dec. 4, ~8.5 usable weeks | Inf |
+| Joint window, spring (Inf) | Jan. 11-Apr. 21; March 1-28 broken | Inf |
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Temple/Duke-only start: onboarding, charter, literature, sub-team setup | 0 | 4.1 | 10% | Beginning |  | ~4 wk before Drexel fall classes | Doc dates [71], [72]; use Inf |
+| Joint kickoff when Drexel starts; align calendars; assign cross-campus sub-teams | 4.1 | 5.1 | 12% | Beginning | yes | 1 wk | Doc date [68]; practice Inf, [43] |
+| Fall joint work cycles (minus Duke fall break, Thanksgiving week) | 5.1 | 12 | 29% | Beginning |  | ~7 wk usable | Doc breaks [68], [71], [72]; Inf |
+| Fall internal draft deadline, then shared review | 12 | 13 | 31% | Partway | yes | 1 wk before last joint week | Doc practice [43] |
+| Fall deliverables and grading on each campus; handoff notes | 14 | 16.1 | 39% | Partway | yes | Dec. 4-15 | Doc dates [68], [71], [72] |
+| Winter break (no joint work) | 16.1 | 19 | 46% | Partway |  | ~3 wk | Doc [68], [71], [72] |
+| Spring joint work cycles; midterm advisory review | 20 | 27 | 65% | Partway | yes | Jan. 11-Feb. 26, ~7 wk | Doc dates; review Doc [10] |
+| Staggered breaks and Drexel quarter change: asynchronous work only | 27 | 31 | 74% | Partway |  | Mar. 1-28, ~4 wk | Doc dates [68], [71], [72]; impact Inf |
+| Spring joint work; internal draft ~1 wk before Duke's last class | 31 | 34.3 | 82% | Delivering | yes | Mar. 29-Apr. 21, ~3.5 wk | Doc dates; practice [43] |
+| Temple/Duke finals and grading; cohort handoff document | 34.3 | 36.1 | 87% | Delivering | yes | Apr. 22-May 4 | Doc dates [71], [72]; handoff Doc [10] |
+| Drexel-only spring quarter remainder: finish, document, hand off | 36.1 | 41.7 | 100% | Delivering | yes | May 5-Jun. 12 | Doc dates [68]; use Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Misaligned term starts and ends | Beginning | Inf: Drexel members miss the first ~4 fall weeks; Temple/Duke members leave ~6 weeks before Drexel's spring quarter ends. Decisions made by one subgroup get reopened | Doc dates [68], [71], [72]; cost Inf |
+| March dead zone | Partway | Inf: ~4 weeks with at least one campus out; momentum and live meetings drop just before the final push | Doc dates; cost Inf |
+| Drexel quarter boundaries (Dec., Mar.) | Partway | Inf: Drexel members may change between quarters; onboarding repeats mid-year | Inf |
+| Weak or missing section found late | Delivering | 72% of global virtual teams redo a section; 26% have a member whose work never arrives, often found days before the deadline [43] | Doc [43] |
+| Leadership vacuum across campuses | Beginning | 42% of virtual student teams lack leadership [43]. Inf: worse when no campus 'owns' coordination | Doc [43]; Inf |
+| Conflicting file copies | Partway | 46% overall; 92% when files are shared only by email [43] | Doc [43] |
+| Partner availability in Ukraine | Any | Inf: wartime disruption can cancel sessions at short notice; keep partner-dependent steps off the critical path | Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Hold the joint kickoff the week Drexel starts; publish one shared calendar with all three campuses' breaks and exam weeks; name one coordinator per campus; set one shared file store [43]. |
+| Partway | Plan the March dead zone as asynchronous work with written handoffs; move decisions that need everyone to February or after Mar. 29; reassign silent members' work at the weekly check, not at the deadline (Inf, [43]). |
+| Delivering | Set the shared final deadline by the earliest campus end (Duke, Apr. 21); let Drexel's extra spring weeks go to documentation and the handoff for the next cohort (Inf). |
+
+### S15. Drexel Senior Design (three quarters, through 2026-27): Academic year: three 10-week quarters
+
+**Keys:** team 3-6 (typical; verify); length Academic year (quarters); discipline Engineering; type Design-build; often sponsored; work model Stage-gate, one stage per quarter; distribution Co-located. **Evidence:** Structure Doc (program lead); weeks Inf.
+
+Drexel Senior Design runs three sequential 10-week quarters devoted to Definition, Preliminary Design and Refinement [73], [54]. 2026-27 quarter dates [68]: fall Sep. 22-Dec. 5 (exams Dec. 7-12); winter Jan. 4-Mar. 13 (exams Mar. 15-20, break Mar. 22-28); spring Mar. 29-Jun. 5 (exams Jun. 7-12). In CAEE, every term ends with a report and a presentation, and in spring both fall in week 8 [73], about May 17-21, 2027. Build, test and the final report therefore finish by week 7-8, not week 10. Other departments' wrap-up deliverables are not confirmed. In industry terms (see Industry phase models), Definition corresponds to programming and conceptual design, Preliminary Design to schematic design, and Refinement to design development plus prototype-test-revise cycles (Inf). Academic architecture and AE projects typically end within design development; ME and Peace Engineering (PE) projects end at prototypes [73]. Drexel moves to 14-week semesters on Aug. 23, 2027 [70]; the new Senior Design structure has not been announced. Working assumption from the project lead: the end of the first semester falls at about the schematic-design equivalent [73]. Until confirmed, use S04 with that gate. Segment weeks within each quarter are estimates to confirm with the course calendar.
+
+Timeline unit: weeks from Sep. 22, 2026 (breaks included).
+
+| Segment | Start wk | End wk | % of timeline | Stage | Gate | Typical range | Basis |
+|---|---|---|---|---|---|---|---|
+| Fall: team formation, advisor and project selection | 0 | 2 | 5% | Beginning |  | 1-3 wk | Structure Doc [73]; weeks Inf |
+| Fall: needs, stakeholders, problem definition, requirements | 2 | 8 | 21% | Beginning |  | 5-7 wk | Inf |
+| Fall: Definition report and presentation (term gate) | 8 | 11.6 | 31% | Beginning | yes | wk 9-11 incl. exams | Gate Doc [73]; dates Doc [68] |
+| Winter break: identify long-lead items, request quotes | 11.6 | 14.9 | 40% | Partway |  | ~3 wk | Doc dates [68]; use Inf |
+| Winter: concepts, evaluation and selection | 14.9 | 19 | 51% | Partway |  | 3-5 wk | Inf |
+| Winter: analysis, preliminary design, BOM, early prototypes | 19 | 24 | 64% | Partway |  | 4-6 wk | Inf |
+| Winter: Preliminary Design report and presentation (term gate) | 24 | 25.6 | 68% | Partway | yes | wk 10-11 incl. exams | Gate Doc [73]; dates Doc [68] |
+| March break: place orders | 25.6 | 26.9 | 72% | Partway | yes | 1 wk | Doc dates [68]; use Inf |
+| Spring: refinement, detailed design, build | 26.9 | 30.9 | 82% | Partway |  | wk 1-4 | Inf |
+| Spring: test, verify, revise; draft final report | 30.9 | 33.9 | 90% | Delivering |  | wk 5-7 | Inf |
+| Spring: final report and presentation, week 8 (fixed) | 33.9 | 34.9 | 93% | Delivering | yes | wk 8 (~May 17-21, 2027) | CAEE Doc [73]; dates [68] |
+| Spring: handoff, archive, sponsor close-out | 34.9 | 37.6 | 100% | Delivering |  | wk 9-11 incl. exams; confirm any further requirement | Inf |
+
+**Slip points**
+
+| Slip point | Stage | Typical cost | Basis |
+|---|---|---|---|
+| Definition runs into winter | Beginning | Inf: preliminary design compresses to ~6 weeks and orders slip to spring, leaving ~4-5 weeks to build and test before the week-8 presentation | Inf |
+| Orders not placed by the March break | Partway | Inf: 1-3+ weeks of shipping inside the 7 spring weeks before the presentation; testing shrinks first | Inf; procurement pattern Doc [35] |
+| Planning to week 10 instead of week 8 | Delivering | Inf: two weeks of build-test time that do not exist; the report is written after testing ends and the presentation shows an untested prototype | Doc week 8 [73]; cost Inf |
+| Three-week winter break idle | Partway | Inf: ~3 calendar weeks with no progress unless long-lead items are queued | Inf |
+| Scope change after the Definition gate | Partway | 46% of capstone projects in one study had substantial scope change [1]. Inf: repeats a quarter's work | Doc frequency [1]; cost Inf |
+
+**Recovery options by stage**
+
+| Stage | Options |
+|---|---|
+| Beginning | Treat the fall gate as a requirements freeze; list long-lead items before the winter break (Inf). |
+| Partway | Place orders over the March break at the latest; run 2-week sprints inside the winter and spring quarters (Inf, from [38]). |
+| Delivering | Cut scope to a verified core before week 6; draft the report alongside testing from week 5, since report and presentation are both due in week 8 [73]; agree a design-package fallback with the advisor and sponsor (Inf, from [15], [50]). |
+
+## 5. Adaptation rules for estimates
+
+Treat the users' own estimate as the optimistic inside view and correct it with an outside view. In the core study, thesis writers predicted 33.9 days and took 55.5; only 29.7% finished by their best guess and 48.7% by their worst case [2]. Linking the team's past completion times to the new task removed the bias; simply recalling the past did not [2]. The Partner plays the outside observer.
+
+| Rule | Value to apply | Basis |
+|---|---|---|
+| Default multiplier on a user's single-point estimate, multi-week deliverable | x1.6 as the expected (P50-like) value | Doc ratio 55.5/33.9 days [2]; use as P50 Inf |
+| Multiplier for short tasks (days) | x1.2 to x1.9 | Doc range [2] |
+| Treat the user's 'worst case' as | roughly the median outcome, not an upper bound (only 48.7% finished by it) | Doc [2] |
+| Planning percentile for a single course project | P80 (no portfolio to offset overruns) | Doc logic [60]; application Inf |
+| P80 multiplier until team data exist | about x2.0 on best-guess multi-week durations | Inf |
+| Switch from prior to the team's own reference class | after 3+ milestones with planned vs actual dates | Inf from [60]; debiasing Doc [2] |
+| Effective hours per person | reduce nominal hours by 20-40% for task switching across courses | Doc range [4]; application Inf |
+| Three-point estimates | E = (O + 4M + P)/6; sigma = (P - O)/6; move high-exposure tasks early | Doc [48] |
+| Project buffer before the final gate (one term or longer) | 25-50% of the remaining critical chain | 50% Doc [61]; 25% floor Inf |
+| Buffer for 2-4-week projects | 15-20% of calendar at the end | Inf |
+| Feeding buffer | before every external dependency on the critical path (parts, sponsor feedback, IRB, supervisor review) | Doc concept [61]; placement Inf |
+| Scope buffer | Must-haves <= 60% of effort; Could-haves ~20%, dropped first | Doc [50] |
+| Internal deadline | ~1 week before each external deliverable | Doc practice [43] |
+| Maximum compression from any recovery | <= 25% of nominal schedule | Doc [53] |
+| Tail scenario to display | about 1 in 6 chance of a much worse outcome | Doc for IT projects [62]; transfer Inf |
+| Buffer warning | warn when share of buffer consumed runs ahead of share of chain completed (fever chart) | Doc concept [65]; application Inf |
+
+Estimate log: record planned and actual dates for every milestone. After three or more, use the team's own ratio instead of x1.6 and tell users which one is in use.
+
+## 6. Recovery options by stage (all schedules)
+
+| Option | Beginning | Partway | Delivering | Basis |
+|---|---|---|---|---|
+| Re-sequence (move high-exposure work early) | Nearly free | Possible | Little effect | Doc [48] |
+| Add people | Helps on partitionable, documented work | Risky | Slows the team (Brooks's law) | Doc [51] |
+| Crash (extra hours, reassignment) | Rarely needed | Works; gains shrink fast | Limited; cost is health and other courses | Doc [49]; student cost Inf |
+| Fast-track (overlap phases) | Possible | Works with rework risk | Rarely possible | Doc [49] |
+| Cut scope (drop Could-, then Should-haves) | Cheap | Effective | Only lever with near-certain effect | Doc [50], [53] |
+| Renegotiate deliverable or date with instructor/client | Rarely needed | Possible | Possible except fixed public dates and legal filings | Inf |
+
+No source measures days actually recovered by any option in student teams. Present recovered time as an estimated range and name the cost (hours, rework risk, or features lost).
+
+## 7. Slip points common to every schedule
+
+| Position | Why | Basis |
+|---|---|---|
+| Start of any multi-week task | Work is back-loaded toward the deadline | Doc [47] |
+| External-dependency handoffs (parts, sponsor data, IRB, supervisor review, partner sign-off) | Waiting time is not in the users' control | Doc examples [35], [20], [30]; pattern Inf |
+| Integration and test, or production, at the end | Absorbs every upstream slip because the end date is fixed | Inf from all schedules |
+| Weeks with exams in other courses | Effective hours drop | Inf (not measured) |
+| Early scoping | 46% scope change and ~16% slow launch in one capstone offering | Doc [1] |
+
+Procrastination is linked most strongly to task aversiveness, delay, low self-efficacy and impulsiveness [67]. Break aversive tasks into small, visible first steps (Inf). Evenly spaced external deadlines alone are not a reliable fix [59].
+
+## 8. Known gaps (do not present as fact)
+
+- No source measures how often student teams slip at each point, or by how many weeks; most week costs are Inf.
+- No measured procurement lead times. Planning heuristic (Inf): catalog parts 1-3 wk; custom or overseas 3-8+ wk; institutional purchasing can take ~2 months [35].
+- No national median IRB turnaround; local IRB pages govern.
+- No published source on any cross-institution VIP team; S14 uses the three campuses' 2026-27 calendars plus general VIP and virtual-team evidence. Meeting mode is assumed (electronic, with occasional face-to-face sessions); confirm meeting patterns and grading with the course instructors.
+- No primary data on sprints in 10-week quarters, group design studio durations, or law clinic docketing rules.
+
+## 9. Industry phase models
+
+How the Partner uses these models: name phases in the users' own discipline language, map the course gates onto them, and use the effort shares only as a starting split. The fee shares are an effort proxy for building design, not calendar time; calendar durations grow with scope, size and the number of owner or sponsor reviews [73], so always scale to the users' project and ask them to correct. Mechanical and electrical product development follows the same arc less formally and loops through prototype-test-revise cycles rather than one construction-document set [73], [77]. No consulted source gives effort shares for product development phases. Academic end points [73]: architecture and AE projects typically end within design development; ME and Peace Engineering (PE) projects end at prototypes. Use those as the default finish line, not construction documents or production release.
+
+**Architecture and building design (US practice)**
+
+| Phase | Delivers | Share of A/E basic-services fee (effort proxy) | Course equivalent | Basis |
+|---|---|---|---|---|
+| Programming (pre-design) | Owner goals, space program, site and budget | Not a separate basic service; AIA folds programming into schematic design [74] | Drexel Definition (S15 fall); requirements in S03/S04 | Doc [74]; equivalence Inf |
+| Conceptual design | Alternative concepts, massing, early options | Inside schematic design [74] | Concept phase in S03-S05; S15 winter start | Inf |
+| Schematic design | Site plan, floor plans, sections, an elevation, renderings or models; zoning research; cost estimate | 18% [75]; ~15% (cumulative 15% at SD approval) [76] | Drexel Preliminary Design (S15 winter); assumed end of semester 1 under semesters [73] | Doc [74]-[76]; equivalence Inf |
+| Design development | Structural and MEP systems and architectural details; usually ends with owner approval | 20% [75]; cumulative 30% at DD approval [76] | Drexel Refinement (S15 spring); CDR in S04; typical end point of academic architecture and AE projects [73] | Doc [74]-[76]; equivalence Inf |
+| Construction documents | Detailed drawings and specifications; basis for contractors' final cost estimates | 31% [75]; cumulative 70% at CD approval [76] | Not reached in academic architecture and AE projects [73]; a fabrication or design package is the nearest course analogue [15] | Doc [74]-[76] |
+| Bidding or negotiation | Bid documents, bid evaluation; ends in a construction contract | 2% [75] | Procurement and quotes | Doc [74], [75] |
+| Construction (contract administration) | Build per the construction documents until final certificate of payment | 27% [75]; cumulative 95-98% [76] | Build and test in S03/S04 | Doc [74]-[76] |
+| Closeout and punch list | Punch list, final acceptance, records | 2% [75]; 100% at final acceptance [76] | Final verification, transition document, handoff | Doc [75], [76]; punch list per course lead [73] |
+
+**Mechanical and electrical product development**
+
+| Phase | Delivers | Source models | Course equivalent |
+|---|---|---|---|
+| Planning and task clarification | Product idea screened; requirements list or specification | Pahl & Beitz planning phase; Ulrich & Eppinger planning [77] | Definition; SRR in S04/S05 |
+| Conceptual design | Function structure, working principles, concept variants evaluated | All systematic models [77] | Concepts; conceptual design review |
+| Embodiment / system-level design | Layout, form, dimensioning of structure variants | Pahl & Beitz 'embodiment'; Ulrich & Eppinger 'system-level design' [77] | Preliminary design; PDR |
+| Detail design | Detailed drawings and part specifications | All systematic models [77] | Detailed design; CDR |
+| Prototype, test, revise (iterative) | Prototypes tested and revised in short cycles until design freeze | Iteration loop: course lead [73]; 2-4-week (up to 8-week) hardware iterations in Agile-Stage-Gate [38] | Build-test-revise in S03/S04/S15 spring; typical end point of academic ME and Peace Engineering projects [73] |
+| Release or production ramp-up | Design frozen and released | Industry practice (general knowledge) | Final report and handoff |
+
+## 10. References
+
+Sources consulted for the companion research report, IEEE style. Program pages accessed Nov. 2026 unless dated.
+
+[1] K. Jaeger-Helton and B. M. Smyser, "Switching midstream, floundering early, and tolerance for ambiguity: How capstone students cope with changing and delayed projects," in *Proc. 2017 ASEE Annu. Conf. & Expo.*, Columbus, OH, 2017. [Online]. Available: https://peer.asee.org/switching-midstream-floundering-early-and-tolerance-for-ambiguity-how-capstone-students-cope-with-changing-and-delayed-projects
+
+[2] R. Buehler, D. Griffin, and M. Ross, "Exploring the 'planning fallacy': Why people underestimate their task completion times," *J. Personality and Social Psychology*, vol. 67, no. 3, pp. 366-381, 1994, doi: 10.1037/0022-3514.67.3.366.
+
+[3] S. Howe, "Where are we now? Statistics on capstone courses nationwide," *Advances in Engineering Education*, vol. 2, no. 1, Spring 2010. [Online]. Available: https://advances.asee.org/wp-content/uploads/vol02/issue01/papers/aee-vol02-issue01-p03.pdf
+
+[4] Project Management Institute and Agile Alliance, *Agile Practice Guide*. Newtown Square, PA: PMI, 2017.
+
+[5] K. Schwaber and J. Sutherland, "The Scrum guide," Nov. 2020. [Online]. Available: https://www.scrumguides.org/scrum-guide.html
+
+[6] D. Coutu, "Why teams don't work" (interview with J. R. Hackman), *Harvard Business Review*, May 2009.
+
+[7] Knowledge@Wharton, "Is your team too big? Too small? What's the right number?," *Wharton Magazine*, Fall 2006. [Online]. Available: https://magazine.wharton.upenn.edu/issues/fall-2006/knowledge-at-wharton-9
+
+[8] J. P. Pabico, J. A. C. Hermocilla, J. P. C. Galang, and C. C. De Sagun, "Perceived social loafing in undergraduate software engineering teams," arXiv:1507.08345, 2015.
+
+[9] M. Torchiano, A. Vetro, and R. Coppola, "Teaching Scrum with a focus on compliance assessment," arXiv:2404.14029v2, 2024.
+
+[10] J. Sonnenberg-Klein, R. T. Abler, and E. J. Coyle, "Multidisciplinary vertically integrated teams: Social network analysis of peer evaluations for Vertically Integrated Projects (VIP) program teams," in *Proc. 2017 ASEE Annu. Conf.*, 2017, paper 19072. [Online]. Available: https://peer.asee.org/multidisciplinary-vertically-integrated-teams-social-network-analysis-of-peer-evaluations-for-vertically-integrated-projects-vip-program-teams.pdf
+
+[11] E. J. Coyle and J. Sonnenberg-Klein, "A pathway to systemic reform: VIP programs and the VIP Consortium," *Scholarship and Practice of Undergraduate Research*, vol. 8, no. 3, pp. 7-13, Spring 2025, doi: 10.18833/spur/8/3/9.
+
+[12] E. J. Coyle, L. H. Jamieson, and W. C. Oakes, "EPICS: Engineering Projects in Community Service," *Int. J. Engineering Education*, vol. 21, no. 1, pp. 139-150, 2005.
+
+[13] S. Howe and L. M. Rosenbauer, "Extending the 2015 capstone design survey: Data from Australia and New Zealand," in *Proc. 2017 ASEE Annu. Conf. & Expo.*, Columbus, OH, 2017, paper 18259. [Online]. Available: https://peer.asee.org/28345.pdf
+
+[14] Penn State Learning Factory, "4th year capstone," Pennsylvania State Univ. Accessed: Nov. 2026. [Online]. Available: https://lf.psu.edu/?p=5303
+
+[15] Georgia Tech G. W. Woodruff School of Mechanical Engineering, "Capstone design schedule - Fall 2020." Accessed: Nov. 2026. [Online]. Available: https://mecapstone.gatech.edu/schedule-fall-2020
+
+[16] Brigham Young Univ. Capstone, "Design reviews and submissions / Design review overview." Accessed: Nov. 2026. [Online]. Available: https://capstone.byu.edu/design-review-overview
+
+[17] UTDesign, Univ. of Texas at Dallas, "Project schedules." Accessed: Nov. 2026. [Online]. Available: https://utdesignstudents.utdallas.edu/?p=357
+
+[18] M. Simard, "Project management implementation in a capstone design course," in *Proc. 2021 ASEE Virtual Annu. Conf.*, 2021, paper 35250. [Online]. Available: https://peer.asee.org/project-management-implementation-in-a-capstone-design-course.pdf
+
+[19] Univ. of Pittsburgh Dept. of Psychology, "Thesis timelines & personal worksheet," n.d. Accessed: Nov. 2026. [Online]. Available: https://psychology.pitt.edu/sites/default/files/assets/Undergrad/Thesis%20Timelines%20%26%20Personal%20Worksheet.pdf
+
+[20] College of Charleston, "Undergraduate student IRB timelines," n.d. Accessed: Nov. 2026. [Online]. Available: https://charleston.edu/research-grants-admin/files/documents/irb-docs/undergrad-student-irb-timelines.pdf
+
+[21] Worcester Polytechnic Inst., "Recommended schedule and assignments for a three-term IQP," n.d. Accessed: Nov. 2026. [Online]. Available: https://www.wpi.edu/sites/default/files/Recommended_IQP_Schedule.pdf
+
+[22] J. Knapp, "The design sprint," GV. Accessed: Nov. 26, 2026. [Online]. Available: https://gv.com/sprint/
+
+[23] A.-A. O. Affia-Jomants, K. Gama, J. D. Herbsleb, and A. Nolte, "How to organize an in-person, online or hybrid hackathon - A revised planning kit," arXiv:2008.08025v3, 2025.
+
+[24] Univ. of Washington Dept. of Aeronautics & Astronautics, "Capstone timeline." Accessed: Nov. 2026. [Online]. Available: https://www.aa.washington.edu/students/academics/capstone/timeline
+
+[25] Univ. of Florida College of Design, Construction and Planning, "ARC 1302 Design 2 syllabus, Spring 2026 (all sections)," Jan. 2026. [Online]. Available: https://dcp.ufl.edu/wp-content/uploads/2026/01/S26D2_ARC1302_Design-2_Syllabus_all-sections.pdf
+
+[26] MIT OpenCourseWare, "4.144 Architectural design, level II: New Orleans studio, Spring 2006 - Calendar," 2006. [Online]. Available: https://ocw.mit.edu/courses/4-144-architectural-design-level-ii-new-orleans-studio-spring-2006/pages/calendar
+
+[27] Univ. of Central Florida School of Performing Arts, "Stage management handbook," Aug. 2024. [Online]. Available: https://cah.ucf.edu/performingarts/wp-content/uploads/sites/46/2024/08/Stage-Management-Handbook.pdf
+
+[28] USC School of Cinematic Arts, "CTPR 546 Fiction general - Syllabus, Spring 2024," 2024. [Online]. Available: https://web-app.usc.edu/soc/syllabus/20241/18659.pdf
+
+[29] Univ. of Washington Foster School of Business, "Foster MBA consulting project sponsor guide, Spring 2026," Dec. 2025. [Online]. Available: https://foster.uw.edu/wp-content/uploads/2025/12/Foster-MBA-Consulting-Project-Sponsor-Guide-Spring-2026.pdf
+
+[30] A. E. Carpenter, "The project model of clinical education: Eight principles to maximize student learning and social justice impact," *Clinical Law Review*, vol. 20, p. 39, Fall 2013 (partially read).
+
+[31] Purdue Univ. EPICS, "Fall 2026 EPICS milestones," 2026. [Online]. Available: https://engineering.purdue.edu/EPICS/purdue/current-students/individual-documents/milestones
+
+[32] Engineers Without Borders USA, "Project process manual," ver. 1.6, Jun. 2025 (partially read). [Online]. Available: https://ewb-usa.org/files/galleries/Project-Process-Manual-Version-1_0.pdf
+
+[33] Grand Valley State Univ. IRB, "IRB estimated review times," last modified Jan. 15, 2019. [Online]. Available: https://gvsu.edu/irb/irb-estimated-review-time-58.htm
+
+[34] Emory Univ. IRB, "IRB target turnaround times," n.d. Accessed: Nov. 2026. [Online]. Available: https://www.irb.emory.edu/about/services/irb-target.html
+
+[35] A. Antunes, A. Walters, and A. Raab, "The neglected art of sourcing in engineering education," in *Proc. 2015 ASEE Mid-Atlantic Section Spring Conf.*, Villanova, PA, Apr. 2015. [Online]. Available: https://peer.asee.org/49878.pdf
+
+[36] C. Matthies, "Scrum2Kanban: Integrating Kanban and Scrum in a university software engineering capstone course," in *Proc. IEEE/ACM Int. Workshop Software Engineering Education for Millennials (SEEM'18)*, Gothenburg, 2018 (arXiv:1804.03412).
+
+[37] N. Damianova and S. Berrezueta-Guzman, "The anatomy of a successful student Scrum team: Motivation, personalities, and academic adaptation," arXiv:2601.03364v1, Jan. 2026, doi: 10.1016/j.asilt.2026.100012.
+
+[38] R. G. Cooper and A. F. Sommer, "Agile-Stage-Gate for manufacturers: Changing the way new products are developed," *Research-Technology Management*, vol. 61, no. 2, pp. 17-26, 2018, doi: 10.1080/08956308.2018.1421380.
+
+[39] Politecnico di Milano, post-print on the Agile-Stage-Gate hybrid based on interviews with 8 agile coaches (title and authors to be verified). [Online]. Available: https://re.public.polimi.it/bitstream/11311/1160935/3/PostPrint.pdf
+
+[40] J. N. Cummings, J. A. Espinosa, and C. K. Pickering, "Crossing spatial and temporal boundaries in globally distributed projects: A relational model of coordination delay," *Information Systems Research*, vol. 20, no. 3, pp. 420-439, 2009, doi: 10.1287/isre.1090.0239.
+
+[41] J. N. Cummings, "Geography is alive and well in virtual teams," *Communications of the ACM*, 2011 (volume/issue to be verified). [Online]. Available: https://cacm.acm.org/opinion/geography-is-alive-and-well-in-virtual-teams
+
+[42] J. A. Espinosa *et al.*, "Do gradations of time zone separation make a difference in performance? A first laboratory study," conference contribution, American Univ. AURA repository (venue/year not shown). [Online]. Available: https://aura.american.edu/articles/conference_contribution/Do_Gradations_of_Time_Zone_Separation_Make_a_Difference_in_Performance_A_First_Laboratory_Study/23889075/1
+
+[43] X-Culture, "Training module 3: Known problems in GVTs and best ways to address them: The X-Culture experience," updated Aug. 15, 2019. [Online]. Available: https://x-culture.org/wp-content/uploads/2019/02/Module-3.-Known-GVT-Problems-and-Best-Practices.pdf
+
+[44] V. Taras, "Time zone dispersion vs. peak performance alignment: The role of time zones in GVTs," X-Culture.org, Jul. 14, 2017. [Online]. Available: https://x-culture.org/peak-performance-alignment/
+
+[45] SUNY COIL Center, "What is COIL?," *Intro 2 COIL*, n.d. (c2025). Accessed: Nov. 2026. [Online]. Available: https://online.suny.edu/introtocoil/?p=51
+
+[46] R. T. Abler *et al.*, "Vertically Integrated Projects (VIP) programs at international institutions: Multidisciplinary projects with homes in any discipline," in *Proc. ASEE Int. Forum*, Columbus, OH, Jun. 2017, doi: 10.18260/1-2--29309.
+
+[47] A. M. Kazerouni, "Developing procrastination feedback for student software developers" (summary of S. H. Edwards, A. M. Kazerouni, C. A. Shaffer *et al.*, ICER 2017 and ITiCSE 2017). Accessed: Nov. 2026. [Online]. Available: https://ayaankazerouni.github.io/posts/procrastination-feedback
+
+[48] M. Van Hilst and R. P. Parker, "Schedule risk and PERT in undergraduate capstone projects," in *Proc. 2022 ASEE Annu. Conf. & Expo.*, Minneapolis, MN, 2022, paper 36526. [Online]. Available: https://peer.asee.org/schedule-risk-and-pert-in-undergraduate-capstone-projects.pdf
+
+[49] Univ. of Waterloo IST Project Management Office, "Schedule compression." Accessed: Nov. 2026. [Online]. Available: https://uwaterloo.ca/ist-project-management-office/methodology/project-management/planning/project-schedule/schedule-compression
+
+[50] Agile Business Consortium, "What is MoSCoW prioritization?," May 2026. [Online]. Available: https://www.agilebusiness.org/?p=1907
+
+[51] S. McConnell, "Brooks' law repealed," *IEEE Software*, vol. 16, no. 6, pp. 6-8, Nov./Dec. 1999.
+
+[52] S. Howe, S. L. Poulos, and L. M. Rosenbauer, "The 2015 capstone design survey: Observations from the front lines," in *Proc. 2016 ASEE Annu. Conf. & Expo.*, New Orleans, LA, 2016, paper 14901. [Online]. Available: https://peer.asee.org/26085.pdf
+
+[53] B. Meyer, "In search of the shortest possible schedule," *BLOG@CACM*, Oct. 27, 2019. [Online]. Available: https://cacm.acm.org/blogcacm/in-search-of-the-shortest-possible-schedule
+
+[54] Drexel Univ. College of Engineering, "Senior design." Accessed: Nov. 2026. [Online]. Available: https://drexel.edu/engineering/resources/for-students/current-students-engineering-design/senior-design
+
+[55] Tufts Univ. Office of the Vice Provost for Research, "SBER IRB turnaround times," n.d. Accessed: Nov. 2026. [Online]. Available: https://ouri.tufts.edu/sber-irb-turnaround-times
+
+[56] Entrepreneurship & Innovation Law Clinics (eship law network), "How to run a transactional clinic," Nov. 2013. [Online]. Available: https://eshiplaw.org/resources/transactional-clinics/412-how-to-run-a-transactional-clinic?showall=1
+
+[57] A. Joseph, D. Kroll, A. Srivastava, E. Sharifi, and A. Datey, "Collaboration in architectural design studio pedagogy: A literature review," *CoDesign*, pp. 1-28, 2025 (abstract consulted).
+
+[58] College of Saint Benedict & Saint John's Univ., "Community partner involvement timeline," n.d. Accessed: Nov. 2026. [Online]. Available: https://www.csbsju.edu/xpd/service-learning/community-partners/community-partner-involvement-timeline
+
+[59] "Replication of 'Procrastination, deadlines, and performance: Self-control by precommitment'," *Psychological Science*, 2026, doi: 10.1177/09567976261460772 (authors not shown on page consulted).
+
+[60] B. Flyvbjerg, "From Nobel Prize to project management: Getting risks right," *Project Management Journal*, vol. 37, no. 3, pp. 5-15, 2006, doi: 10.1177/875697280603700302.
+
+[61] A. B. Tenera, "Critical chain buffer sizing: A comparative study," presented at PMI Research Conf., Warsaw, 2008. [Online]. Available: https://www.pmi.org/learning/library/critical-chain-project-management-theory-7118
+
+[62] B. Flyvbjerg and A. Budzier, "Why your IT project may be riskier than you think," arXiv:1304.0265, 2013 (orig. *Harvard Business Review*, Sep. 2011).
+
+[63] K. Molokken-Ostvold and M. Jorgensen, "A review of surveys on software effort estimation," in *Proc. IEEE Int. Symp. Empirical Software Engineering (ISESE)*, 2003, doi: 10.1109/ISESE.2003.1237981.
+
+[64] M. Bloch, S. Blumberg, and J. Laartz, "Delivering large-scale IT projects on time, on budget, and on value," McKinsey & Company, Oct. 2012. [Online]. Available: https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/delivering-large-scale-it-projects-on-time-on-budget-and-on-value
+
+[65] "Critical chain project management," Wikipedia (secondary source). Accessed: Nov. 2026. [Online]. Available: https://en.wikipedia.org/wiki/Critical_chain_project_management
+
+[66] J. K. Pinto, "Some constraints on the theory of constraints: Taking a critical look at the critical chain," *PM Network*, vol. 13, no. 8, pp. 49-51, 1999.
+
+[67] P. Steel, "The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure," *Psychological Bulletin*, vol. 133, no. 1, pp. 65-94, 2007.
+
+[68] Drexel Univ. Office of the Provost, "Academic calendars" (2026-2027 quarter calendar). Accessed: Nov. 26, 2026. [Online]. Available: https://drexel.edu/provost/policies-calendars/academic-calendars
+
+[69] Drexel Univ. Office of the Provost, "2027-2028 academic calendar." Accessed: Nov. 26, 2026. [Online]. Available: https://drexel.edu/provost/policies-calendars/academic-calendars/2027-2028-academic-calendar
+
+[70] Drexel Univ. Office of the Provost, "Semester calendar starts August 2027 - Here's the plan," Oct. 28, 2025. [Online]. Available: https://drexel.edu/provost/news-events/announcements/2025/october/ug-semester
+
+[71] Temple Univ. Office of the Registrar, "2026-2027 academic calendar," updated Oct. 30, 2026. [Online]. Available: https://registrar.temple.edu/academic-calendar/2026-2027-academic-calendar
+
+[72] Duke Univ. Office of the Registrar, "2026-2027 academic calendar." Accessed: Nov. 26, 2026. [Online]. Available: https://registrar.duke.edu/2026-2027-academic-calendar/
+
+[73] Course lead, personal communication on VIP campuses and meetings, Drexel Senior Design structure, CAEE term deliverables and industry phase models, Nov. 26, 2026.
+
+[74] American Institute of Architects, "Defining the architect's basic services," AIA Best Practice 15.01, Nov. 30, 2023. [Online]. Available: https://www.aia.org/resource-center/defining-the-architects-basic-services
+
+[75] Washington State Office of Financial Management, "Chapter 08: Architect/engineer fee guidelines and fee schedule," 2027-29 capital budget instructions, last modified Jun. 1, 2026. [Online]. Available: https://ofm.wa.gov/budget/state-budget-2027-29/instructions/capital/chapter-08/
+
+[76] Massachusetts Division of Capital Asset Management and Maintenance, "Guidelines for the calculation of designer fees," updated Feb. 2022. [Online]. Available: https://www.mass.gov/doc/guidelines-for-the-calculation-of-designer-fees/download
+
+[77] D. Motte, R. Bjarnemo, and B. Yannou, "On the interaction between the engineering design and the development process models - Part I: Elaborations on the generally accepted process models," in Research into Design: Supporting Sustainable Product Development, A. Chakrabarti, Ed. Bangalore: Research Publishing, 2011, pp. 88-95.
