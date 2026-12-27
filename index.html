@@ -160,7 +160,7 @@ footer li{overflow-wrap:anywhere}
 <details><summary>For instructors and team leaders</summary>
 <p>To try the page, choose <button type="button" class="link" id="example">Load the example team</button>. It is fictional, and its task list has six planted flaws: a task due before the one it waits on, a task due after the review, a task with no owner or date, one person holding both long tasks, more work than the time allows for that person, and an out-of-date list.</p>
 <p>The page supports these learning objectives, which relate to ABET Student Outcome 5 (teamwork):</p>
-<ul><li>State a team problem with its goal, limits and deadline (steps 1 and 2).</li><li>Judge a plan by its tasks, owners and dates (step 4).</li><li>Estimate time, then compare the estimate with typical overruns (step 6).</li><li>Compare options, and check an AI tool's numbers before using them (step 7 and your AI assistant).</li></ul>
+<ul><li>State a team problem with its goal, limits and deadline (steps 1 and 2).</li><li>Judge a plan by its tasks, owners and dates (step 4).</li><li>Estimate time, then compare the estimate with typical overruns (step 6).</li><li>Look for what could make a plan fail, and give each serious risk an owner (your AI assistant).</li><li>Compare options, and check an AI tool's numbers before using them (step 7 and your AI assistant).</li></ul>
 <p>Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p>
 <p>The assistant works from the brief alone. These fuller reference files are optional: <a href="reference/teamwork-guide.txt">teamwork guide</a> and <a href="reference/schedule-library.txt">schedule library</a>.</p></details>
 <details><summary>Sources</summary><ol id="refs">
@@ -177,7 +177,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'GH02m',date:'2026-12-25'};
+const VERSION={name:'GH02n',date:'2026-12-27'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
@@ -273,6 +273,8 @@ const PHASES=['Just beginning','Partway through','About to deliver'],SIZES=['1â€
 // Kinds of document, each with what the assistant should look for unless the user says otherwise
 const DOCS={
  req:['Requirements or assignment','Deadlines, deliverables and limits that affect our question'],
+ spec:['Needs specification','Open questions and who will answer them, what could go wrong, and what must be delivered by when'],
+ sol:['Solution Alternatives record','What was chosen and why, what could go wrong with it, and its open questions'],
  sched:['Schedule or task list','What is finished, what is late, and what has no owner or date'],
  report:['Report or draft','What has been decided, what is still open, and any dates or numbers that affect our question'],
  notes:['Meeting notes','Decisions, who agreed to do what by when, and anything left unresolved'],
@@ -440,7 +442,7 @@ ${L.join('\n')}
 
 WHAT TO KNOW FOR THIS QUESTION (enough to answer without any other file)
 ${T.k.replaceAll('the instructor',kind().lead)}
-${kind().note}- People underestimate. Multiply a best guess by 1.2 to 1.9 for tasks of a few days, or 1.6 to 2.0 for longer work. Cut stated weekly hours by 20 to 40% for switching between ${kind().sw}.
+${kind().note}${teamTopic()?'':TECH}- People underestimate. Multiply a best guess by 1.2 to 1.9 for tasks of a few days, or 1.6 to 2.0 for longer work. Cut stated weekly hours by 20 to 40% for switching between ${kind().sw}.
 - Keep must-have work under about 60% of the effort. Aim to finish about a week before an outside deadline. Never plan to compress a schedule by more than 25%.
 - Ways to recover time: reorder work so risky tasks come first; share out work that separates cleanly; overlap phases (risks rework); cut scope, "could have" items first; ask to change a date or deliverable.
 - A hand-off is complete when the receiver repeats back what they are getting, and when.${multi?`
@@ -466,7 +468,8 @@ ${S.prev.trim()?'Also list the last session\'s next actions, labeled T1, T2 and 
 2. Which option do you choose: A, B, C or D? Tell me why in a few words."
 
 AFTER THEY CHOOSE
-${g?'First ask each member, in turn, which option they could commit to. Anyone may pass. Record disagreement as an open issue. ':''}Adjust the option, then list the next actions: action, owner (initials or role), due date.${S.sub==='yes'?' Include any hand-off or date the larger project depends on.':''} Check the dates against the deadline and point out conflicts. Under YOUR TURN, ask whether the actions are right, and what could make this plan fail in the first week. Then add one step to prevent that. Lead the user through this without waiting for commands.
+${g?'First ask each member, in turn, which option they could commit to. Anyone may pass. Record disagreement as an open issue. ':''}Adjust the option, then list the next actions: action, owner (initials or role), due date.${S.sub==='yes'?' Include any hand-off or date the larger project depends on.':''} Check the dates against the deadline and point out conflicts. ${teamTopic()?'Under YOUR TURN, ask whether the actions are right, and what could make this plan fail, in the first week or later. Then add one step to prevent the worst of those.':`Under YOUR TURN, ask two things: whether the actions are right, and what the three worst things are that could make this plan fail, in the first week or later. Do not suggest any before they answer. If they are not sure, that is fine.
+Then keep their answers, and add up to three serious ones that they missed, marked "added by the assistant". Think of late parts or reviews, one person holding key work, parts that don't fit together, a wrong number found late, and work that has to be done twice. Show a table: What could go wrong | How the team would notice early | Action | Owner | Due. Give the worst two or three an action with an owner and a date before the deadline, and leave the others as things to watch. Never assign an owner yourself: propose a role, or write "to assign". Under YOUR TURN, ask whether the revised actions are right.`} Lead the user through this without waiting for commands.
 
 TO FINISH
 Once they agree with the actions, YOUR TURN asks exactly this${privateTalk()?'':', filling in the first question'}:
@@ -478,13 +481,14 @@ C. All as text here in the chat, to copy
 D. No documents"
 Something is finished only if the user says so. Never infer it from a date, a file or a tone.
 
-Then write the documents. If you can make only one file in a reply, make the first and ask the user to reply "next". If you can't make that kind of file here, say so in one line and give the text to copy.
+Then write the documents. If you can make only one file in a reply, make the first and ask the user to reply "next". If they chose A, ${S.ai&&S.ai!=='other'?ai().n+' can make files in a chat, so make':'and you can make files, make'} each document as a Word file (.docx) that the user can download, and show the same text in the chat. If they chose B, make the spreadsheet of next actions as a file (.xlsx or .csv) in the same way. Never say that you cannot make a file. If it does not work, just show the text.
+The headings and their order below are the content, not a style. If the user, or a saved style or skill of yours, asks for another look, change only the fonts, colors, title and logo. Never drop an open issue, an owner or a date.
 
 DOCUMENT 1: SESSION SUMMARY
-Name: "${iso(today())} Teamwork Summary". First line: "Based on the Teamwork Brief of ${iso(today())}. Written with [your product name], and checked by: ____". Headings: ${S.sub==='yes'?'Larger project and how this part fits, ':''}Final goal, Next deadline and what must be ready, Question, Where the work stands, Options considered, Decision and reason, ${docs.length?'Documents used (with page references), ':''}Open issues, Next actions, Estimates (with a blank column for actual time), Suggested next question. Write only what the user decided as a decision.
+Name: "${iso(today())} Teamwork Summary". First line: "Based on the Teamwork Brief of ${iso(today())}. Written with [your product name], and checked by: ____". Headings: ${S.sub==='yes'?'Larger project and how this part fits, ':''}Final goal, Next deadline and what must be ready, Question, Where the work stands, Options considered, Decision and reason, ${docs.length?'Documents used (with page references), ':''}${teamTopic()?'':'What could go wrong (with the actions agreed), '}Open issues (who will settle each one, and by when), Next actions, Estimates (with a blank column for actual time), Suggested next question. Write only what the user decided as a decision.
 ${privateTalk()?`This session is private to one person. Under the first line, add: "Private. Not part of the team's record." Do not write a Project Status. If the user asked for something to go in the team's record, write that as a separate short note with only what they named, in neutral words, with no mention of the private discussion.`:`
 DOCUMENT 2: PROJECT STATUS
-Name: "Project Status". One page that replaces the last one. First line: "Last updated: ${iso(today())}". Headings: Final goal, Fixed dates, Finished (with the date the user confirmed it), In progress (owner, due date), Next (owner, due date), Waiting on others, Open decisions, Changes since the last status.
+Name: "Project Status". One page that replaces the last one. First line: "Last updated: ${iso(today())}". Headings: Final goal, Fixed dates, Finished (with the date the user confirmed it), In progress (owner, due date), Next (owner, due date), Waiting on others, ${teamTopic()?'':'What could go wrong (only what the team is still watching), '}Open decisions, Changes since the last status.
 Carry forward every item from the last Project Status, if there is one. Never drop an item silently: list anything removed or reworded under Changes since the last status. Use initials or roles, and describe work, not people.`}
 
 In the reply with the last document, under YOUR TURN, write exactly this and ask nothing else:
@@ -505,6 +509,12 @@ Information, options and tables. No questions and no requests here, not even in 
 **YOUR TURN**
 Everything you need from the user, and nothing else: one to four numbered questions. After them, add one line showing how short an answer can be, such as: You can reply "1 no, 2 B, it protects testing time". If you need nothing, write "Nothing needed."
 YOUR TURN is always the last thing in the reply.`}
+// For questions about the plan. Drawn from teamwork-guide.txt (K2, K11) and schedule-library.txt
+const TECH=`- If the project designs, calculates, builds or programs something, check that the plan has a task, an owner and a date for each of these, and name any that are missing. Offer them in the options, sized to the project:
+  - A check of the important numbers by someone who did not produce them, with a rough check from a rule of thumb. If a program gave the number, someone still does the rough check by hand.
+  - A review by someone qualified, early enough to act on it. Meeting a code or standard is the minimum, not proof that the work is safe or good.
+  - Making the parts fit: one person responsible, and a short list of what each part needs from the others (from, to, what, due date, status). Join the parts early, not in the last few days.
+`;
 function docText(docs){const many=docs.length>1;return `DOCUMENTS FIRST
 The user has ${many?docs.length+' documents':'one document'} for you, listed as D1${many?(docs.length>2?' to D':' and D')+docs.length:''} in team_facts. Offer no options until these two steps are done.
 Step 1. Check that you can open ${many?'each one':'it'}, attached here${inProject()?' or in the files of this AI project':''}. If ${many?'any is':'it is'} missing, say which you have, and use YOUR TURN to ask for ${many?'the rest':'it'}. Say they can also reply ${many?'"go without D2"':'"go without it"'}. Then stop. If they go without one, say in one line what you will not be able to judge, and carry on.
@@ -512,6 +522,7 @@ Step 2. Read ${many?'every document':'the document'} from beginning to end, not 
 FOR YOU TO READ
 - What you found that affects the question, as a table: Label (F1, F2 and so on) | Document and page | What it says | Why it matters. Keep to about five rows for each document, most important first, guided by its "look for" note. Add anything important that the note did not ask for. Use the exact words for dates, amounts and requirements. If there are no page numbers, give the section heading. Never guess a page number.
 - "What I could not read": scanned pages, drawings, charts, images, or any part you skipped or that was cut off. Say so plainly, and never fill the gap with a guess.
+- If there is a needs specification or a solution record: every open question in it, and the worst entries in its list of what could go wrong, as a separate table that the five-row limit does not apply to: Item | Who will answer or deal with it | By when. Write "to assign" where nobody is named. Say if it calls itself a draft or a provisional choice. In the options, turn the ones that affect the next deadline into tasks.
 - "What does not match": any place where a document disagrees with team_facts or with another document. Give both versions. Do not choose between them.
 YOUR TURN
 - Which findings are wrong, or what did you miss?
