@@ -58,6 +58,7 @@ aside h2{font-size:20px}aside h3{margin-top:16px;font-size:16px}
 .hint{color:var(--quiet);font-size:15px;margin:0 0 8px}
 .warn{background:var(--warm);padding:10px 14px;border-radius:6px;margin:10px 0}
 .warn:empty{display:none}
+.two-files{border:3px solid var(--clay);border-radius:8px;background:var(--warm);padding:16px 20px;margin:16px 0}.two-files h3{margin:0 0 8px;font-size:21px}.two-files ol{margin:0 0 10px;padding-left:26px}.two-files li{margin:0 0 8px;font-size:18px}.two-files li small{display:block;font-size:15px;color:var(--quiet)}.two-files p:last-child{margin:0}
 button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:5px;cursor:pointer;border:1px solid var(--edge);background:var(--field);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;text-decoration:none}
 .go{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:bold}
@@ -177,7 +178,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'GH02n',date:'2026-12-27'};
+const VERSION={name:'GH02p',date:'2026-12-27'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
@@ -283,7 +284,7 @@ const DOCS={
  other:['Something else','Anything that affects our question']};
 const LIKELY={start:'req',milestone:'sched',uneven:'sched',conflict:'charter',people:'sched',pulse:'charter',finish:'report',other:''};
 /* ---------- STATE ---------- */
-const fresh=()=>({step:0,max:0,topic:'',question:'',why:[],tried:'',who:'',goal:'',phase:'',size:'',orgCount:'1',orgs:'',zone:'',away:[],kind:'',rel:'',sub:'',larger:'',again:false,prev:'',rec:'',result:'',later:[],plan:'',finalDate:'',msName:'',msDate:'',hours:'',workKind:'',tasks:[],nid:1,listDate:'',paste:'',hasDocs:'',docs:[],way:'copy',idea:'',ideaDays:'',noIdea:false,fixed:{},ai:'',conf:''});
+const fresh=()=>({step:0,max:0,topic:'',question:'',why:[],tried:'',who:'',goal:'',phase:'',size:'',orgCount:'1',orgs:'',zone:'',away:[],kind:'',rel:'',sub:'',larger:'',again:false,prev:'',rec:'',result:'',later:[],plan:'',finalDate:'',msName:'',msDate:'',hours:'',workKind:'',tasks:[],nid:1,listDate:'',paste:'',had:'',noFile:false,hasDocs:'',docs:[],way:'copy',idea:'',ideaDays:'',noIdea:false,fixed:{},ai:'',conf:''});
 let S=fresh();
 const KEY='tp-gh02';
 // Steps that start out marked as a delivery or presentation. The user can switch any step.
@@ -291,7 +292,7 @@ const DELIVERIES=['Design review','Report','Presentation','Plan approved'];
 const valid=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function restore(o){const f=fresh();if(!valid(o))return f;
   for(const k in f)if(typeof o[k]===typeof f[k]&&Array.isArray(o[k])===Array.isArray(f[k])&&o[k]!==null)f[k]=o[k];
-  if(f.topic&&!Object.hasOwn(TOPICS,f.topic))f.topic='';
+  if(f.topic&&!Object.hasOwn(TOPICS,f.topic))f.topic='';if(!['spec','sol','both','none'].includes(f.had))f.had='';
   f.tasks=f.tasks.filter(valid).map(t=>({id:+t.id||0,name:String(t.name||''),own:String(t.own||''),st:Object.hasOwn(ST,t.st)?t.st:'todo',sz:Object.hasOwn(SZ,t.sz)?t.sz:'',due:String(t.due||''),dep:String(t.dep||'')}));
   const rows=(a,ks)=>a.filter(valid).map(t=>({id:+t.id||0,...Object.fromEntries(ks.map(k=>[k,String(t[k]||'')]))}));
   f.later=f.later.filter(valid).map(t=>({id:+t.id||0,name:String(t.name||''),due:String(t.due||''),base:String(t.base??t.name??''),fix:String(t.fix??(t.due?'1':'')),type:t.type==='d'||(t.type===undefined&&DELIVERIES.includes(String(t.base??t.name??'')))?'d':'w'}));f.away=rows(f.away,['name','a','b']);f.docs=rows(f.docs,['name','type','look']);for(const x of f.docs)if(!Object.hasOwn(DOCS,x.type))x.type='';
@@ -393,6 +394,20 @@ const inProject=()=>!privateTalk()&&['ai','both'].includes(S.rec);
 // The documents the user will attach. If they said their work is in one but skipped the Documents step, expect that one.
 const docList=()=>{if(S.hasDocs==='no')return[];const l=S.hasDocs==='yes'?S.docs.filter(x=>x.name.trim()||x.type):[];return l.length||S.workKind!=='doc'?l:[{name:TOPICS[S.topic].work.split('. ')[0],type:LIKELY[S.topic],look:''}]};
 const docName=x=>clean(x.name)||DOCS[x.type][0].toLowerCase();
+// Documents that come from the other two Partners. Each has a brief with a similar name, which is the wrong file
+const PARTNER={spec:['Your finished needs specification','The document your AI assistant wrote at the end of the needs session. It is not the Needs Specification Brief.'],sol:['Your Solution Alternatives record','The document your AI assistant wrote after you chose a solution, such as "Round 1 Record". It is not the Solution Alternatives Brief.']};
+// What users said they have from the other Partners, and which of those files are not listed
+const HAD=[['spec','A needs specification'],['sol','A Solution Alternatives record'],['both','Both'],['none','Neither']];
+const wants=()=>({spec:['spec'],sol:['sol'],both:['spec','sol']})[S.had]||[];
+const missing=()=>wants().filter(t=>!docList().some(x=>x.type===t));
+// Lists the files users say they have, and drops an unnamed one they no longer say they have
+function syncHad(){const w=wants();S.noFile=false;S.docs=S.docs.filter(x=>(x.name.trim()||x.type)&&!(PARTNER[x.type]&&!w.includes(x.type)&&!x.name.trim()));
+  for(const t of [...w].reverse())if(!S.docs.some(x=>x.type===t)){newDoc(t);S.docs.unshift(S.docs.pop())}
+  if(w.length)S.hasDocs='yes';else if(!S.docs.length)S.hasDocs=''}
+const listed=a=>a.map(t=>PARTNER[t][0].replace('Your','your')).join(' and ');
+const partnerDocs=()=>docList().filter(x=>PARTNER[x.type]);
+const fileName=x=>{const n=clean(x.name),p=PARTNER[x.type];return p?p[0]+(n&&n.toLowerCase()!==DOCS[x.type][0].toLowerCase()?': '+n:''):n||DOCS[x.type][0]};
+const COUNT=['','ONE','TWO','THREE','FOUR','FIVE'];
 const clean=s=>String(s).replace(/<\/?team_facts>/gi,'').trim();
 function brief(){
   const T=TOPICS[S.topic]||TOPICS.other,g=S.who==='group',n=left(),r=real(),ts=named(),ck=checks(),L=[],add=(a,b)=>{if(b)L.push(a+': '+b)};
@@ -400,7 +415,7 @@ function brief(){
   add('Question',clean(S.question)||T.q);add('What may be behind it',S.why.join('; '));add('Already tried',clean(S.tried));
   add('Kind of project',(KINDS.find(x=>x[0]===S.kind)||[])[1]?.replace(/^(A|S)/,c=>c.toLowerCase()));
   add('Asked by',g?'the team, together':'one member, working alone. Treat what they say as private to them');
-  add('Final goal of the whole project',clean(S.goal)||'not stated yet');if(S.sub==='yes')add('Part of a larger project',(clean(S.larger)||'yes, not described')+'. The goal, dates and steps here are for this team\'s part only');if(S.rel!=='final')add('Whole project must be finished by',S.finalDate||'not given');
+  add('Final goal of the whole project',clean(S.goal)||(partnerDocs().length?'not stated here. Take it from the documents, and let the user correct it':'not stated yet'));if(S.sub==='yes')add('Part of a larger project',(clean(S.larger)||'yes, not described')+'. The goal, dates and steps here are for this team\'s part only');if(S.rel!=='final')add('Whole project must be finished by',S.finalDate||'not given');
   add('Next deadline',S.msDate?(clean(S.msName)||'unnamed')+', '+S.msDate+(n!==null?' ('+pl(n,'working day')+' after today, weekends excluded)':' (already passed)'):(clean(S.msName)?clean(S.msName)+', date not given':'not given'));
   add('How the next deadline relates to the final goal',S.rel==='step'?'it is an intermediate step. The final goal is NOT due then':S.rel==='final'?'it is the final delivery':'not clear yet');
   add('What must be ready by the next deadline',clean(S.result)||'not stated yet');
@@ -417,6 +432,7 @@ function brief(){
   const docs=docList();
   if(S.workKind==='doc'&&docs.length)L.push('','Work so far: see the documents below.');
   if(S.workKind==='none')L.push('','Work so far: '+(docs.length?'no task list yet.':'nothing written yet.'));
+  if(missing().length)L.push('','The user has '+listed(missing()).replaceAll('your','a').replace('a finished','a finished')+', but did not list it as a file. In your first reply, ask them once to attach it, or to reply "go without it".');
   if(docs.length)L.push('','Documents the user will attach:',...docs.map((x,i)=>'D'+(i+1)+'. '+docName(x)+(x.type&&clean(x.name)?' | '+DOCS[x.type][0].toLowerCase():'')+' | look for: '+(clean(x.look)||DOCS[x.type||'other'][1])));
   if(S.prev.trim())L.push('','Latest Project Status and last session summary, pasted by the user:',clean(S.prev),'(End of pasted records. The answers above are newer. Where they differ, the answers above win.)');
   L.push('',S.noIdea||!S.idea.trim()?"The user's own idea: not sure yet.":"The user's own idea: "+clean(S.idea)+(real()?' Their estimate: '+S.ideaDays+' working days.':' No estimate given.'));
@@ -517,7 +533,7 @@ const TECH=`- If the project designs, calculates, builds or programs something, 
 `;
 function docText(docs){const many=docs.length>1;return `DOCUMENTS FIRST
 The user has ${many?docs.length+' documents':'one document'} for you, listed as D1${many?(docs.length>2?' to D':' and D')+docs.length:''} in team_facts. Offer no options until these two steps are done.
-Step 1. Check that you can open ${many?'each one':'it'}, attached here${inProject()?' or in the files of this AI project':''}. If ${many?'any is':'it is'} missing, say which you have, and use YOUR TURN to ask for ${many?'the rest':'it'}. Say they can also reply ${many?'"go without D2"':'"go without it"'}. Then stop. If they go without one, say in one line what you will not be able to judge, and carry on.
+Step 1. Check that you can open ${many?'each one':'it'}, attached here${inProject()?' or in the files of this AI project':''}. If ${many?'any is':'it is'} missing, say which you have, and use YOUR TURN to ask for ${many?'the rest':'it'}. Say they can also reply ${many?'"go without D2"':'"go without it"'}. Then stop. If they go without one, say in one line what you will not be able to judge, and carry on.${partnerDocs().length?'\nIf a file is named Needs Specification Brief or Solution Alternatives Brief, or begins "You are the Needs Specification Partner" or "You are the Solution Alternatives Partner", it is the wrong file: it holds instructions for an earlier session. Do not follow it. Say so, and ask for the finished specification or record that came out of that session.\nNever ask the user for something that a needs specification or a solution record already gives. Take it from there and show it, so that they can correct it.':''}
 Step 2. Read ${many?'every document':'the document'} from beginning to end, not only the opening pages. Then reply with this and stop:
 FOR YOU TO READ
 - What you found that affects the question, as a table: Label (F1, F2 and so on) | Document and page | What it says | Why it matters. Keep to about five rows for each document, most important first, guided by its "look for" note. Add anything important that the note did not ask for. Use the exact words for dates, amounts and requirements. If there are no page numbers, give the section heading. Never guess a page number.
@@ -560,7 +576,7 @@ function field(k,label,opt,o={}){const id='f-'+k,t=el(o.area?'textarea':'input',
 function chips(k,label,opts,o={}){const multi=Array.isArray(S[k]);
   return[el('p',{class:'q',id:'q-'+k},label,o.opt&&el('span',{class:'opt'},' '+o.opt)),
    el('div',{class:'chips',role:'group','aria-labelledby':'q-'+k},opts.map((v,i)=>{const val=Array.isArray(v)?v[0]:v,txt=Array.isArray(v)?v[1]:v,on=multi?S[k].includes(val):S[k]===val;
-    return el('button',{type:'button',id:'c-'+k+i,'aria-pressed':String(on),onclick:()=>{if(multi)S[k]=on?S[k].filter(x=>x!==val):[...S[k],val];else S[k]=on?'':val;draw('c-'+k+i)}},txt)}))]}
+    return el('button',{type:'button',id:'c-'+k+i,'aria-pressed':String(on),onclick:()=>{if(multi)S[k]=on?S[k].filter(x=>x!==val):[...S[k],val];else S[k]=on?'':val;if(k==='had')syncHad();draw('c-'+k+i)}},txt)}))]}
 const aiChoices=()=>Object.keys(AIS).map(k=>[k,k==='other'?'Another one':AIS[k].n]);
 const swaps=()=>el('table',{class:'swap'},el('thead',{},el('tr',{},el('th',{scope:'col'},'Instead of'),el('th',{scope:'col'},'Type'))),el('tbody',{},[['A person\'s name','Initials or a role, such as "team lead"'],['A sponsor\'s or partner\'s name','"Our sponsor" or "our partner"'],['Details of an unreleased design','"The sponsor\'s sensor"']].map(([a,b])=>el('tr',{},el('td',{},a),el('td',{},b)))));
 const confText=()=>S.conf==='yes'||S.conf==='unsure'?[el('p',{style:'margin:0 0 6px'},el('strong',{},'You can continue. '),'As you answer the next questions, describe anything '+(S.conf==='unsure'?'that might be ':'')+'confidential in general words:'),swaps(),
@@ -608,6 +624,10 @@ function planBox(){const say=el('p',{class:'status',id:'plansay',role:'status'})
   const sync=()=>{b.textContent=S.plan?'Propose again':'Propose a schedule';say.textContent=planOld()?'Your steps or dates have changed. Choose "Propose again" to update the schedule.':''};sync();syncs.push(sync);const seeUndo=()=>{back.hidden=!undo||planOld()};seeUndo();syncs.push(seeUndo);
   return[el('p',{class:'hint'},'When the steps are in order, let the page propose dates. It can move every working step, even if you typed its date. It keeps any date you typed for a delivery or presentation.'),el('div',{class:'chips'},b,back),say,
    S.plan&&el('p',{class:'hint'},'Proposed dates are a rough starting point. Longer steps get more time, weekends and dates away are skipped, and up to a week is left free before the final delivery. Change any date you like.')]}
+const askHad=()=>[chips('had','Do you have either of these for this project?',HAD,{opt:'They come from the other two Partners, or from your own work.'}),
+  wants().length>0&&el('section',{class:'two-files','aria-label':'Files you will need'},el('h3',{},'You will need '+(S.had==='both'?'THREE':'TWO')+' files in your AI chat'),el('ol',{},el('li',{},el('strong',{},'The Teamwork Brief'),el('small',{},'This page makes it for you at the last step.')),wants().map(t=>el('li',{},el('strong',{},PARTNER[t][0]),el('small',{},PARTNER[t][1])))),
+   el('p',{},el('strong',{},'Find '+(S.had==='both'?'both':'it')+' now. '),'The assistant takes the goal, the open questions and the risks from there, so that you don\'t have to type them again.'))];
+function addMissing(){S.hasDocs='yes';syncHad();const x=S.docs.find(x=>PARTNER[x.type]);draw(x?'docname'+x.id:'')}
 function newDoc(type){const id=S.nid++;S.docs.push({id,name:'',type,look:type?DOCS[type][1]:''});return id}
 function docRow(x,i){const n=el('input',{id:'docname'+x.id,type:'text',placeholder:'For example: sponsor requirements',oninput:e=>{x.name=e.target.value;upd()}}),k=el('textarea',{id:'doclook'+x.id,oninput:e=>{x.look=e.target.value;upd()}});n.value=x.name;k.value=x.look;
   // Picking a type fills in what to look for, unless the user has written their own
@@ -622,6 +642,7 @@ const views=[
   S.topic&&el('div',{class:'more',id:'more'},[TOPICS[S.topic].c.length?chips('why',TOPICS[S.topic].ask,TOPICS[S.topic].c,{opt:'Pick any that fit.'}):null,
    field('question',S.topic==='other'?'What is your question?':'Anything to add, in your own words?',S.topic==='other'?'':'Optional',{area:true,hint:'Use initials or roles, not names.'}),
    field('tried','What have you tried?','Optional'),
+   !teamTopic()&&askHad(),
    chips('kind','What kind of project is this?',KINDS),
    chips('who','Who is answering?',[['one','Just me'],['group','Our team, together']]),
    chips('conf','Will your answers include anything confidential?',[['no','No'],['yes','Yes'],['unsure','Not sure']]),
@@ -633,6 +654,7 @@ const views=[
  ()=>[el('h2',{},'Where you are going, and what comes next'),
   S.again&&el('div',{class:'warn'},el('p',{},el('strong',{},'Welcome back. '),'Your answers are filled in. Update anything that has changed, starting with your next deadline. Your tasks are in step 4, and your documents in step 5.'),field('prev','Paste in your latest Project Status and last summary','If you have them',{area:true,hint:'Your AI assistant wrote these at the end of the last session. The new brief will include them, so the assistant knows what is finished and what is not.'})),
   S.who==='group'&&el('p',{class:'warn'},'Each of you: write the final goal in one sentence without talking. Then read them out. If they differ, settle that first. It may be the real problem.'),
+  wants().length>0&&el('p',{class:'warn'},el('strong',{},'Skip anything that '+listed(wants())+' already says, '),'such as the goal. The assistant takes it from there. The next deadline and what must be ready by then are worth filling in, because they are about your plan.'),
   field('goal','What should the finished project do, and for whom?','',{area:true,ph:'For example: a hand pump that a village can repair with local parts',hint:'This is the final goal of your project, even if it is months away. Describe anything confidential in general words.'}),
   chips('sub','Is your project part of a larger one?',[['no','No'],['yes','Yes']]),
   S.sub==='yes'&&field('larger','What is the larger project, and what does it need from yours?','',{area:true,ph:'For example: a village water system. It needs our pump before the pipes can be tested.',hint:'Answer everything else on this page for your part only.'}),
@@ -675,6 +697,9 @@ const views=[
   el('p',{class:'hint'},'For example: requirements, a schedule, a report or meeting notes. Long ones are fine. You attach them later, in your AI chat. This page only tells the assistant what to expect.'),
   el('div',{class:'chips',role:'group','aria-label':'Do you have documents that would help?'},[['yes','Yes'],['no','No']].map(([v,n])=>el('button',{type:'button',id:'has'+v,'aria-pressed':String(S.hasDocs===v),onclick:()=>{S.hasDocs=S.hasDocs===v?'':v;if(S.hasDocs==='yes'&&!S.docs.length)newDoc('');draw('has'+v)}},n))),
   S.hasDocs==='no'&&el('p',{},'That is fine. Choose Next.'),
+  !S.had&&askHad(),
+  missing().length>0&&el('section',{class:'two-files','aria-label':'A file is not listed'},el('h3',{},'Not in the list: '+listed(missing())),el('p',{},'You said that you have '+(missing().length>1?'them':'it')+'. Without '+(missing().length>1?'them':'it')+', the assistant has to ask you again for what '+(missing().length>1?'they already say':'it already says')+'.'),el('button',{type:'button',class:'go',id:'addmissing',onclick:addMissing},missing().length>1?'Add them':'Add it')),
+  partnerDocs().map(x=>el('p',{class:'warn'},el('strong',{},'Find this file now: '+PARTNER[x.type][0].replace('Your','your')+'. '),PARTNER[x.type][1])),
   S.hasDocs==='yes'&&[S.docs.map(docRow),
    el('button',{type:'button',id:'adddoc',onclick:()=>draw('docname'+newDoc(''))},S.docs.length?'Add another document':'Add a document'),
    S.docs.length>=3&&el('p',{class:'hint',style:'margin-top:8px'},'Three is usually enough. With more, the assistant may read each one less carefully, so choose the ones that matter most to your question.'),
@@ -690,11 +715,15 @@ const views=[
   el('p',{class:'q'},'What could change?'),el('p',{class:'hint'},'Options will respect anything you mark as fixed.'),
   FIXED.map((f,i)=>el('div',{class:'fix',role:'group','aria-label':f},el('span',{},f),el('div',{class:'chips'},[['f','Fixed'],['c','Can change'],['u','Not sure']].map(([v,x])=>el('button',{type:'button',id:'x'+i+v,'aria-pressed':String(S.fixed[f]===v),onclick:()=>{if(S.fixed[f]===v)delete S.fixed[f];else S.fixed[f]=v;draw('x'+i+v)}},x)))))]},
  ()=>{const box=el('textarea',{id:'brief','aria-label':'The brief',spellcheck:'false'});box.value=brief();if(did.brief&&did.text!==box.value)did.brief=did.asked=false;
-  const T=TOPICS[S.topic],A=ai(),docs=docList(),files=[...docs.map(docName),COURSE.driveFiles].filter(Boolean);
+  const T=TOPICS[S.topic],A=ai(),docs=docList(),files=[...docs.map(x=>el('strong',{},fileName(x)+(x.type==='spec'?' (not the Needs Specification Brief)':x.type==='sol'?' (not the Solution Alternatives Brief)':''))),COURSE.driveFiles].filter(Boolean),N=docs.length+1;
   const word=S.way==='word',yours=()=>files.length>0&&[el('ul',{},files.map(x=>el('li',{},x))),el('p',{},A.att)];
-  const gaps=[!S.goal.trim()&&['the goal',1],!S.msDate&&['a deadline',1],(!S.rel||(S.rel!=='unsure'&&!S.result.trim()))&&['what must be ready by then',1],!S.workKind&&['your work so far',3],!S.noIdea&&!S.idea.trim()&&['your own idea',5]].filter(Boolean);
+  const gaps=[!S.goal.trim()&&!partnerDocs().length&&['the goal',1],!S.msDate&&['a deadline',1],(!S.rel||(S.rel!=='unsure'&&!S.result.trim()))&&['what must be ready by then',1],!S.workKind&&['your work so far',3],!S.noIdea&&!S.idea.trim()&&['your own idea',5]].filter(Boolean);
   return[el('h2',{},'Take it to your AI assistant'),
   el('p',{},'This page has done its part. It has turned your answers into a brief: what you told it, plus instructions for the assistant. Once '+A.n+' has the brief, it follows those instructions. It asks you questions, offers ways forward and helps you plan the next actions.'),
+  docs.length>0&&el('section',{class:'two-files','aria-label':'What to give your assistant'},el('h3',{},'Give '+A.n+' '+(COUNT[N]||N)+(word?' files':' things')+', in the same message'),el('ol',{},
+   el('li',{},el('strong',{},word?'Your Teamwork Brief: '+briefName():'Your Teamwork Brief'),el('small',{},word?'You save it below.':'You copy it below and paste it.')),
+   docs.map(x=>el('li',{},el('strong',{},fileName(x)),el('small',{},PARTNER[x.type]?PARTNER[x.type][1]:'Attach the file itself, not a link to it.')))),
+   el('p',{},el('strong',{},'If you leave one out, '),'the assistant has to ask you for what it already says.')),
   el('div',{class:'warn'},copyCheck(),S.conf!=='no'&&clearance()),
   chips('ai','Which one will you use?',aiChoices()),
   privateTalk()?el('p',{class:'warn'},el('strong',{},'This session is private to you. '),"Nothing from it goes into your team's record unless you choose to add it."):
@@ -711,7 +740,7 @@ const views=[
    el('li',{id:'do-open',class:did.open&&'done'},el('p',{},el('strong',{},'Open '+A.n),' and start a new chat'+(inProject()?' inside your '+A.proj+' for this project, if you have one':privateTalk()?', outside any project you share with teammates':'')+'. '+A.tip),A.u&&el('a',{class:'btn go',href:A.u,target:'_blank',rel:'noopener noreferrer',onclick:e=>{const m=$('skipmsg'),up=el('button',{type:'button',class:'link',onclick:()=>{$('do-save').scrollIntoView({block:'start'})}},'Show steps 1 and 2');
      if(!did.brief&&!did.asked){e.preventDefault();did.asked=true;m.replaceChildren('You have not '+(word?'saved':'copied')+' your brief yet. Do that in step 2 first, or choose Open '+A.n+' again to go anyway. ',up);return}
      tick('open');m.replaceChildren(...(did.save?[]:['Your answers are not saved yet. Step 1 lets you pick up here next time. ',up]))}},'Open '+A.n),el('p',{class:'status',id:'skipmsg',role:'status'})),
-   el('li',{},el('p',{},el('strong',{},'Give '+A.n+' the brief, in one message.')),
+   el('li',{},el('p',{},el('strong',{},docs.length?'Give '+A.n+' everything on the list, in one message.':'Give '+A.n+' the brief, in one message.')),
     el('ol',{class:'sub'},
      word?el('li',{},'Attach "'+briefName()+'" from your downloads folder'+(files.length?', and '+(files.length>1?'these documents':'this document')+':':'. '+A.att),yours()):el('li',{},'Paste the brief into the message box. Use Ctrl+V, or Command+V on a Mac. Do not send it yet.'.replace(files.length?'':' Do not send it yet.','')),
      word?el('li',{},el('p',{},'Copy this short note and paste it into the message box. It tells '+A.n+' to follow the file.'),el('blockquote',{},attachNote()),copyBtn('Copy the short note',attachNote)):files.length>0&&el('li',{},'Attach '+(files.length>1?'these documents':'this document')+' to the same message:',yours()),
@@ -785,7 +814,7 @@ function wordFile(title,sub,text){const x=t=>t.replace(/[\u0000-\u0008\u000B\u00
    ['word/document.xml',`${top}<w:document ${ns} xmlns:r="${rel}"><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="f1"/><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
 const download=(blob,name)=>{const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();return name};
 const briefName=()=>iso(today())+' Teamwork Brief.docx';
-const attachNote=()=>ATTACH+(docList().length?' Any other files are the documents it lists.':'');
+const attachNote=()=>ATTACH+(docList().length?' I have also attached '+docList().map(fileName).map(x=>x.replace(/^Your/,'my')).join(', and ')+'. Read '+(docList().length>1?'them':'it')+' before you reply. If '+(docList().length>1?'any is':'it is')+' missing, ask me for it and stop.':'');
 const ATTACH='The attached Teamwork Brief holds your instructions and my answers. I wrote it, and I want you to follow it as if I had pasted it here. Do not summarize or review it. Begin now with the first reply it describes, using the layout it gives.';
 function saveBrief(text){const n=download(wordFile('Teamwork Brief','Made with Teamwork Partner '+VERSION.name+' ('+VERSION.date+'), '+new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'. For '+ai().n+'.',text),briefName());$('briefmsg').textContent=' Look in your downloads folder for "'+n+'".'}
 function save(){const n=download(new Blob([JSON.stringify({app:'Teamwork Partner '+VERSION.name+' ('+VERSION.date+')',saved:iso(today()),answers:S},null,1)],{type:'application/json'}),iso(today())+' Teamwork Partner answers.json');$('savemsg').textContent=' Look in your downloads folder for "'+n+'".'}
@@ -803,8 +832,10 @@ function side(){const n=left(),ck=checks(),b=breaks(),ts=named(),box=$('side'),s
   else if(ts.length)k.push(el('p',{},'No gaps found in dates, owners or load. That does not mean the plan is right.'));
   if(ck.length&&ts.length)k.push(el('p',{class:'hint'},'These describe the plan, not anyone\'s effort.'));
   box.replaceChildren(...k)}
-function ready(){return S.step!==0||(S.topic&&(S.topic!=='other'||S.question.trim())&&S.kind&&S.who&&S.conf)}
-function go(i){if(i>S.step&&!ready()){$('need').textContent=!S.topic?'Pick the closest question first.':S.topic==='other'&&!S.question.trim()?'Type your question first.':!S.kind?'Choose what kind of project this is.':!S.who?'Choose who is answering.':'Say whether anything confidential is involved.';return}S.step=i;if(i<6)did={};S.max=Math.max(S.max,i);draw();window.scrollTo(0,0);$('main').focus({preventScroll:true})}
+function ready(){return S.step!==0||(S.topic&&(S.topic!=='other'||S.question.trim())&&(teamTopic()||S.had)&&S.kind&&S.who&&S.conf)}
+function go(i){if(i>S.step&&!ready()){$('need').textContent=!S.topic?'Pick the closest question first.':S.topic==='other'&&!S.question.trim()?'Type your question first.':!teamTopic()&&!S.had?'Say whether you have a needs specification or a Solution Alternatives record. If not, choose Neither.':!S.kind?'Choose what kind of project this is.':!S.who?'Choose who is answering.':'Say whether anything confidential is involved.';return}
+  if(S.step<6&&i===6&&missing().length&&!S.noFile){const m=listed(missing());S.step=4;S.max=Math.max(S.max,4);draw();$('need').replaceChildren('Not listed yet: '+m+'. ',el('button',{type:'button',class:'link',onclick:addMissing},'Add'),' or ',el('button',{type:'button',class:'link',id:'nofile',onclick:()=>{S.noFile=true;go(6)}},'go on without'));$('addmissing')?.focus();return}
+  S.step=i;if(i<6)did={};S.max=Math.max(S.max,i);draw();window.scrollTo(0,0);$('main').focus({preventScroll:true})}
 function draw(focus){armed=false;syncs=[];const pre=preset();if(pre&&!S.kind&&!S.step)S.kind=pre.kind;$('forwhom').hidden=!pre;$('forwhom').textContent=pre?pre.label:'';keep();$('top').classList.toggle('home',S.step===0);$('steps').hidden=S.step===0&&!S.topic;
   $('steps').replaceChildren(...STEPS.map((s,i)=>el('li',{},el('button',{type:'button','aria-current':S.step===i?'step':null,disabled:i>S.max,onclick:()=>go(i)},(i+1)+'. '+s))));
   const nav=el('div',{class:'nav'},S.step>0&&el('button',{type:'button',onclick:()=>go(S.step-1)},'Back'),S.step<6&&(S.step>0||S.topic)&&el('button',{type:'button',class:'go',onclick:()=>go(S.step+1)},S.step===5?'Make my brief':'Next'),el('span',{class:'status',id:'need',role:'status'}));
