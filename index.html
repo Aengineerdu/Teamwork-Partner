@@ -179,7 +179,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'GH02q',date:'2026-12-29'};
+const VERSION={name:'GH02r',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
@@ -516,9 +516,14 @@ ${privateTalk()?`1. Check the summary and keep it somewhere private.
 2. Your team's record keeper saves the summary and replaces the old Project Status ${({ai:`in your AI ${ai().proj}`,both:`in the team's shared folder, then in your AI ${ai().proj}`,folder:"in the team's shared folder"})[S.rec]||'where your team keeps its files'}. Earlier summaries stay unchanged.
 3. Nothing goes back to the Teamwork Partner page today.
 4. Next session, open your saved answers file on that page. It will ask you to paste in the latest Project Status and summary.`}
-Optional: how did the Teamwork Partner work for you? Give feedback in about a minute: aengineerdu.github.io/AI-Partners-Home/feedback/tw"
-Show the line that starts with "Optional: how did" once in this chat, exactly as written. Never ask for ratings here, and never fill in the feedback form for the users.
-If they chose D, write only "You are finished for today. Next session, open your saved answers file on the Teamwork Partner page.", and then the same "Optional" line.
+
+---
+### How did the Teamwork Partner work for you?
+**Please tell us. It takes about a minute, and you don't need to sign in:**
+
+**aengineerdu.github.io/AI-Partners-Home/feedback/tw**"
+The last part of that text, from the horizontal line to the address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Do not put it in the documents. Never ask for ratings here, and never fill in the feedback form for the users.
+If they chose D, write only "You are finished for today. Next session, open your saved answers file on the Teamwork Partner page.", and then the same feedback request.
 
 LAYOUT OF EVERY REPLY
 Every reply has these two parts, with these headings in bold capitals and a horizontal line between them:
