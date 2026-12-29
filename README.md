@@ -1,4 +1,4 @@
-# Teamwork Partner GH02r
+# Teamwork Partner GH02s
 
 Last updated: 2026-12-29
 
@@ -11,6 +11,8 @@ A web page that helps project teams check their plan and write a brief for any A
 Direct links open the page already set for one audience: add `#student`, `#nonprofit` or `#drexel-senior-design` to its address. Add others under `links` in COURSE SETTINGS.
 
 New in GH02n: questions about the plan ask what could make it fail at any point, not only in the first week. `TECH` holds the checks for technical projects. A needs specification or a Solution Alternatives record can be attached, and its open questions become tasks.
+
+**GH02s (2026-12-29)**: the feedback request in the AI chat has a link to click, with the plain address under it in case the link opens a search page.
 
 **GH02r (2026-12-29)**: the feedback request in the AI chat now stands apart at the end of the final reply, with a heading and bold text.
 
