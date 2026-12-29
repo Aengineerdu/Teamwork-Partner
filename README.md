@@ -1,6 +1,6 @@
-# Teamwork Partner GH02p
+# Teamwork Partner GH02q
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 A web page that helps project teams check their plan and write a brief for any AI assistant. No AI runs on the page, and nothing a user types is sent anywhere.
 
@@ -11,6 +11,8 @@ A web page that helps project teams check their plan and write a brief for any A
 Direct links open the page already set for one audience: add `#student`, `#nonprofit` or `#drexel-senior-design` to its address. Add others under `links` in COURSE SETTINGS.
 
 New in GH02n: questions about the plan ask what could make it fail at any point, not only in the first week. `TECH` holds the checks for technical projects. A needs specification or a Solution Alternatives record can be attached, and its open questions become tasks.
+
+**GH02q (2026-12-29)**: feedback links in the footer and the last step, a line in the brief so that the AI chat shows the link with the final result, and an email address for problems. The links open short pages on AI Partners Home, which lead to one Google Form.
 
 To update the version, change `VERSION` at the top of the script in `index.html`. The start page, the brief and the saved files all show it. Change the title and date in this file too.
 

@@ -156,7 +156,7 @@ footer li{overflow-wrap:anywhere}
 <aside id="side" aria-label="What your answers show so far"></aside>
 </div>
 <footer><div class="w">
-<p><strong>Your answers stay in this browser.</strong> There is no sign-in, and no AI runs on this page: it follows fixed rules. Nothing you type is sent anywhere. This tab remembers your answers if you refresh, and forgets them when you close it. GitHub, which hosts the page, can see that a browser loaded it. Once you paste the brief into an AI assistant, that assistant's terms apply.</p>
+<p><strong>Your answers stay in this browser.</strong> There is no sign-in, and no AI runs on this page: it follows fixed rules. Nothing you type is sent anywhere. The feedback form is separate: it is a Google Form, and it sends Jim Mitchell what you enter there. This tab remembers your answers if you refresh, and forgets them when you close it. GitHub, which hosts the page, can see that a browser loaded it. Once you paste the brief into an AI assistant, that assistant's terms apply.</p>
 <p><strong>If someone is being harassed, threatened or is unsafe,</strong> don't use this tool. Students: talk to your instructor or your university's support services. Staff and volunteers: talk to the person responsible for your team, or your board chair. If anyone is in danger, call your local emergency number. In the US, you can call or text 988 at any time.</p>
 <details><summary>For instructors and team leaders</summary>
 <p>To try the page, choose <button type="button" class="link" id="example">Load the example team</button>. It is fictional, and its task list has six planted flaws: a task due before the one it waits on, a task due after the review, a task with no owner or date, one person holding both long tasks, more work than the time allows for that person, and an out-of-date list.</p>
@@ -172,13 +172,14 @@ footer li{overflow-wrap:anywhere}
 <li>S. McConnell, "Brooks' law repealed," <em>IEEE Software</em>, vol. 16, no. 6, pp. 6–8, 1999.</li>
 <li>B. Meyer, "In search of the shortest possible schedule," <em>BLOG@CACM</em>, Oct. 27, 2019.</li>
 </ol><p>These were consulted for the Teamwork Partner's reference files, which this page draws on.</p></details>
+<p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/tw/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
 <p>Teamwork Partner · <span class="ver"></span> · Based on Teamwork Partner v05 · Draft for testing · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'GH02p',date:'2026-12-27'};
+const VERSION={name:'GH02q',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
@@ -511,11 +512,13 @@ In the reply with the last document, under YOUR TURN, write exactly this and ask
 "You are finished for today.
 ${privateTalk()?`1. Check the summary and keep it somewhere private.
 2. Nothing goes back to the Teamwork Partner page today.
-3. Next session, open your saved answers file on that page. You can paste this summary in when it asks."`:`1. Check both documents. Correct anything that is wrong.
+3. Next session, open your saved answers file on that page. You can paste this summary in when it asks.`:`1. Check both documents. Correct anything that is wrong.
 2. Your team's record keeper saves the summary and replaces the old Project Status ${({ai:`in your AI ${ai().proj}`,both:`in the team's shared folder, then in your AI ${ai().proj}`,folder:"in the team's shared folder"})[S.rec]||'where your team keeps its files'}. Earlier summaries stay unchanged.
 3. Nothing goes back to the Teamwork Partner page today.
-4. Next session, open your saved answers file on that page. It will ask you to paste in the latest Project Status and summary."`}
-If they chose D, write only "You are finished for today. Next session, open your saved answers file on the Teamwork Partner page."
+4. Next session, open your saved answers file on that page. It will ask you to paste in the latest Project Status and summary.`}
+Optional: how did the Teamwork Partner work for you? Give feedback in about a minute: aengineerdu.github.io/AI-Partners-Home/feedback/tw"
+Show the line that starts with "Optional: how did" once in this chat, exactly as written. Never ask for ratings here, and never fill in the feedback form for the users.
+If they chose D, write only "You are finished for today. Next session, open your saved answers file on the Teamwork Partner page.", and then the same "Optional" line.
 
 LAYOUT OF EVERY REPLY
 Every reply has these two parts, with these headings in bold capitals and a horizontal line between them:
@@ -764,6 +767,7 @@ const views=[
     ['Summary','Shows what you decided this session',privateTalk()?'Keep it somewhere private':'Save it with your records. Never change it later.','Paste it in when this page asks'],
     !privateTalk()&&['Project Status','Shows what is finished, in progress and next','Replace the last one','Paste it in when this page asks']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x))))))),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),S.who==='one'&&!privateTalk()?' Read the documents before you share them, because you answered on your own.':''),
+  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/feedback/tw/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
   el('ul',{class:'get'},
