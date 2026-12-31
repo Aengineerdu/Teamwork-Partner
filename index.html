@@ -123,6 +123,7 @@ footer{border-top:1px solid var(--soft);padding:22px 0 40px;font-size:15px}
 footer li{overflow-wrap:anywhere}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr);gap:24px}aside{position:static;max-height:none}.task{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 0}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:minmax(0,1fr);gap:18px}}
+.read{display:flex;gap:12px;align-items:center;line-height:1.3;margin:12px 0 0}.read svg{flex:none;width:38px;height:38px;fill:none;stroke:#C96A3F;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.read b{display:block;font-size:20px}
 @media(max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--soft);padding-bottom:10px}.step>:first-child,.acts,.kind,.step .tag.end{grid-column:1/-1}.get li{grid-template-columns:minmax(0,1fr);gap:4px}.lat,.lat.aw{grid-template-columns:repeat(2,minmax(0,1fr))}.lat>:first-child{grid-column:1/-1}.topics{gap:8px}.topics button{padding:14px 12px}.topics span{display:none}.topics b{font-size:16px}figure{padding:18px 16px}.fix{grid-template-columns:minmax(0,1fr)}.steps button{padding:6px}}
 @media print{header,.steps,.nav,footer{display:none}}
 </style>
@@ -179,7 +180,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'GH02t',date:'2026-12-31'};
+const VERSION={name:'GH02u',date:'2026-12-31'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
@@ -646,8 +647,10 @@ function docRow(x,i){const n=el('input',{id:'docname'+x.id,type:'text',placehold
    el('p',{class:'q',id:'dtq'+x.id},'What kind is it?'),el('div',{class:'chips',role:'group','aria-labelledby':'dtq'+x.id},Object.keys(DOCS).map(t=>el('button',{type:'button',id:'dt'+t+x.id,'aria-pressed':String(x.type===t),onclick:()=>pick(t)},DOCS[t][0]))),
    el('label',{class:'q',for:n.id},'What do you call it?',el('span',{class:'opt'},' Use the file name, or a general name if that is confidential.')),n,
    el('label',{class:'q',for:k.id},'What should the assistant look for?',el('span',{class:'opt'},x.type?' Change this to suit your question.':' Optional')),k)}
+// The link to the guide. Its address is set in the guide folder of AI Partners Home
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 const views=[
- ()=>[el('h2',{},"What's going on with your team?"),el('p',{class:'hint'},'Pick the closest one to begin. Best on a laptop or larger screen.'),el('p',{class:'hint'},'New here? ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Read the guide to the AI Partners'),', a website drawn from a Gemini Notebook.'),
+ ()=>[el('h2',{},"What's going on with your team?"),el('p',{class:'hint'},'Pick the closest one to begin. Best on a laptop or larger screen.'),guide('Want to know more?'),
   el('div',{class:'topics',role:'group','aria-label':'Your question'},Object.keys(TOPICS).map(k=>el('button',{type:'button',id:'t-'+k,'aria-pressed':String(S.topic===k),onclick:()=>{if(S.topic!==k){S.topic=k;S.why=[]}draw('t-'+k);$('more').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}},icon(k),el('b',{},TOPICS[k].t),el('span',{},TOPICS[k].d)))),
   S.topic&&el('div',{class:'more',id:'more'},[TOPICS[S.topic].c.length?chips('why',TOPICS[S.topic].ask,TOPICS[S.topic].c,{opt:'Pick any that fit.'}):null,
    field('question',S.topic==='other'?'What is your question?':'Anything to add, in your own words?',S.topic==='other'?'':'Optional',{area:true,hint:'Use initials or roles, not names.'}),
