@@ -1,6 +1,6 @@
-# Teamwork Partner GH02s
+# Teamwork Partner GH02t
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 A web page that helps project teams check their plan and write a brief for any AI assistant. No AI runs on the page, and nothing a user types is sent anywhere.
 
@@ -11,6 +11,8 @@ A web page that helps project teams check their plan and write a brief for any A
 Direct links open the page already set for one audience: add `#student`, `#nonprofit` or `#drexel-senior-design` to its address. Add others under `links` in COURSE SETTINGS.
 
 New in GH02n: questions about the plan ask what could make it fail at any point, not only in the first week. `TECH` holds the checks for technical projects. A needs specification or a Solution Alternatives record can be attached, and its open questions become tasks.
+
+**GH02t (2026-12-31)**: links, on the first screen and in the footer, to the guide to the AI Partners, a website drawn from a Gemini Notebook. They go through a short page on AI Partners Home.
 
 **GH02s (2026-12-29)**: the feedback request in the AI chat has a link to click, with the plain address under it in case the link opens a search page.
 
