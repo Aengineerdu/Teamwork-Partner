@@ -173,8 +173,8 @@ footer li{overflow-wrap:anywhere}
 <li>S. McConnell, "Brooks' law repealed," <em>IEEE Software</em>, vol. 16, no. 6, pp. 6–8, 1999.</li>
 <li>B. Meyer, "In search of the shortest possible schedule," <em>BLOG@CACM</em>, Oct. 27, 2019.</li>
 </ol><p>These were consulted for the Teamwork Partner's reference files, which this page draws on.</p></details>
-<p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/tw/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
-<p>Teamwork Partner · <span class="ver"></span> · Based on Teamwork Partner v05 · Draft for testing · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
+<p><a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/tw/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
+<p>Teamwork Partner · <span class="ver"></span> · Based on Teamwork Partner v05 · Draft for testing · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
@@ -183,14 +183,14 @@ footer li{overflow-wrap:anywhere}
 const VERSION={name:'GH02u',date:'2026-12-31'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
-  site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner/'. Leave empty to detect it on GitHub.
+  site:'',            // public address of this page, e.g. 'https://name.github.io/Teamwork-Partner-JEMH-Claude/'. Leave empty to detect it on GitHub.
   instructor:'',      // how teams reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
   aiPolicy:'',        // one sentence on the course's AI rules, added to the brief. Leave empty for the general wording.
   driveFiles:'',      // optional: names of course files users should attach from the shared Drive. Leave empty if none.
   // Optional dates when people are away, shown to every team in the course. Users can add their own on the page.
   // Example: ['Spring break','2027-03-22','2027-03-28']
   calendar:[],
-  // Direct links: add #name to the page address, such as .../Teamwork-Partner/#drexel-senior-design
+  // Direct links: add #name to the page address, such as .../Teamwork-Partner-JEMH-Claude/#drexel-senior-design
   links:{
     'student':{kind:'student',label:'For student teams'},
     'nonprofit':{kind:'nonprofit',label:'For nonprofit teams'},
@@ -522,9 +522,9 @@ ${privateTalk()?`1. Check the summary and keep it somewhere private.
 ### How did the Teamwork Partner work for you?
 **Please tell us. It takes about a minute, and you don't need to sign in:**
 
-**[Give feedback on the Teamwork Partner](https://aengineerdu.github.io/AI-Partners-Home/feedback/tw)**
+**[Give feedback on the Teamwork Partner](https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/tw)**
 
-If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home/feedback/tw"
+If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/tw"
 The last part of that text, from the horizontal line to the plain address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Make "Give feedback" a link that people can click, to exactly the address given, and keep the plain address under it as ordinary text. Do not put it in the documents. Never ask for ratings here, and never fill in the feedback form for the users.
 If they chose D, write only "You are finished for today. Next session, open your saved answers file on the Teamwork Partner page.", and then the same feedback request.
 
@@ -648,7 +648,7 @@ function docRow(x,i){const n=el('input',{id:'docname'+x.id,type:'text',placehold
    el('label',{class:'q',for:n.id},'What do you call it?',el('span',{class:'opt'},' Use the file name, or a general name if that is confidential.')),n,
    el('label',{class:'q',for:k.id},'What should the assistant look for?',el('span',{class:'opt'},x.type?' Change this to suit your question.':' Optional')),k)}
 // The link to the guide. Its address is set in the guide folder of AI Partners Home
-const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 const views=[
  ()=>[el('h2',{},"What's going on with your team?"),el('p',{class:'hint'},'Pick the closest one to begin. Best on a laptop or larger screen.'),guide('Want to know more?'),
   el('div',{class:'topics',role:'group','aria-label':'Your question'},Object.keys(TOPICS).map(k=>el('button',{type:'button',id:'t-'+k,'aria-pressed':String(S.topic===k),onclick:()=>{if(S.topic!==k){S.topic=k;S.why=[]}draw('t-'+k);$('more').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}},icon(k),el('b',{},TOPICS[k].t),el('span',{},TOPICS[k].d)))),
@@ -777,7 +777,7 @@ const views=[
     ['Summary','Shows what you decided this session',privateTalk()?'Keep it somewhere private':'Save it with your records. Never change it later.','Paste it in when this page asks'],
     !privateTalk()&&['Project Status','Shows what is finished, in progress and next','Replace the last one','Paste it in when this page asks']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x))))))),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),S.who==='one'&&!privateTalk()?' Read the documents before you share them, because you answered on your own.':''),
-  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/feedback/tw/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
+  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/tw/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
   el('ul',{class:'get'},
